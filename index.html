@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contratos Menores — UCM Portal de Transparencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#f0f2f5;min-height:100vh;padding:20px;line-height:1.5;color:#3d3d3d}
+.container{max-width:1280px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.1);overflow:hidden}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#b71234 0%,#8b0d27 100%);color:#fff;padding:18px 32px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.header-icon{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.header-text h1{font-size:18px;font-weight:600;line-height:1.25}
+.header-text h1 span{display:block;font-size:12px;font-weight:400;opacity:.75;margin-top:2px}
+
+/* CONTROLS */
+.controls{padding:12px 32px;background:#fff;border-bottom:2px solid #e5e7eb;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ctrl-group{display:flex;flex-direction:column;gap:3px}
+.ctrl-group>label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b7280}
+.tabs{display:flex;gap:4px}
+.tab{padding:7px 16px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;color:#3d3d3d;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .2s;white-space:nowrap;line-height:1}
+.tab:hover{border-color:#b71234;color:#b71234}
+.tab.active{background:#b71234;border-color:#b71234;color:#fff}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:420px}
+.search-wrap input{width:100%;border:2px solid #e5e7eb;border-radius:8px;padding:8px 32px 8px 36px;font-size:13px;font-family:inherit;color:#3d3d3d;transition:all .2s}
+.search-wrap input:focus{outline:none;border-color:#b71234;box-shadow:0 0 0 3px rgba(183,18,52,.1)}
+.s-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#6b7280;font-size:14px;pointer-events:none}
+.s-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#6b7280;cursor:pointer;font-size:16px;padding:2px 5px}
+.export-group{display:flex;gap:7px;margin-left:auto}
+.export-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:none;border-radius:8px;font-weight:600;font-size:12px;cursor:pointer;transition:all .2s;font-family:inherit;color:#fff;white-space:nowrap}
+.export-btn:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.btn-xl{background:#1D6F42}
+
+/* MAIN */
+.main{padding:28px 32px 56px}
+.notice{display:flex;align-items:center;gap:14px;background:#f0f4ff;border:1px solid #c7d2fe;border-radius:10px;padding:14px 20px;margin-bottom:20px;flex-wrap:wrap}
+.notice-icon{font-size:20px;flex-shrink:0}
+.notice-body{flex:1;min-width:180px}
+.notice-body strong{font-size:13px;color:#3730a3;display:block;margin-bottom:2px}
+.notice-body p{font-size:12px;color:#6b7280;line-height:1.4;margin:0}
+.notice-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#3730a3;color:#fff;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.notice-link:hover{background:#4338ca;transform:translateY(-1px)}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-top:3px solid #b71234;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.05);transition:all .2s}
+.kpi:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-2px)}
+.kpi-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;margin-bottom:7px}
+.kpi-val{font-family:'DM Serif Display',Georgia,serif;color:#b71234;line-height:1;margin-bottom:4px;font-size:22px}
+.kpi-sub{font-size:11px;color:#6b7280;line-height:1.4}
+
+/* TIPO PILLS */
+.tipo-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tipo-pill{display:inline-flex;align-items:center;gap:7px;background:#fef7f8;border:none;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;line-height:1}
+.tipo-pill:hover{background:#f5e6ea}
+.tipo-pill.active{background:#b71234;color:#fff}
+.pn{font-family:'DM Serif Display',Georgia,serif;font-size:15px;color:#b71234;line-height:1}
+.tipo-pill.active .pn{color:#fff}
+
+/* SECTION HEADER */
+.sec-hdr{margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #f5e6ea;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-hdr h2{font-family:'DM Serif Display',Georgia,serif;font-size:20px;color:#8b0d27;font-weight:400}
+.sec-meta{font-size:12px;color:#6b7280;font-style:italic}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:linear-gradient(135deg,#b71234,#8b0d27);color:#fff;position:sticky;top:0;z-index:2}
+thead th{padding:10px 12px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;cursor:pointer;user-select:none;transition:background .2s}
+thead th:hover{background:rgba(255,255,255,.1)}
+.sort-icon{opacity:.7}
+tbody tr{border-bottom:1px solid #e5e7eb;transition:background .2s}
+tbody tr:hover{background:#fef7f8}
+tbody tr:nth-child(even){background:#fafafa}
+tbody tr:nth-child(even):hover{background:#fef7f8}
+td{padding:8px 12px;vertical-align:top}
+.tc-exp{font-size:11px;color:#6b7280;white-space:nowrap;font-family:'Courier New',monospace}
+.tc-obj{max-width:420px;line-height:1.4}
+.badge-tipo{display:inline-block;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-S{background:#dbeafe;color:#1e40af}
+.badge-V{background:#dcfce7;color:#166534}
+.badge-O{background:#fef3c7;color:#92400e}
+.badge-imp{display:inline-block;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+
+/* PAGINATION */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.pager-info{font-size:13px;color:#6b7280}
+.page-btns{display:flex;gap:4px}
+.pb{width:34px;height:34px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#3d3d3d;font-size:13px;font-family:inherit;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.pb:hover{border-color:#b71234;color:#b71234}
+.pb.act{background:#b71234;color:#fff;border-color:#b71234;font-weight:700}
+.pb:disabled{opacity:.4;cursor:not-allowed}
+
+/* FOOTER */
+.footer{padding:16px 32px;background:#f0f2f5;border-top:1px solid #e5e7eb;text-align:center;font-size:13px;color:#6b7280}
+.footer a{color:#8b0d27;text-decoration:none;font-weight:600}
+.footer a:hover{text-decoration:underline}
+
+/* RESPONSIVE */
+@media(max-width:900px){.kpi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  body{padding:8px}
+  .header,.controls,.main{padding-left:16px;padding-right:16px}
+  .header-text h1{font-size:15px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-val{font-size:18px!important}
+  table{font-size:12px}
+  td,thead th{padding:7px 8px}
+  .search-wrap{max-width:100%;min-width:0;order:10;width:100%}
+  .export-group{flex-wrap:wrap}
+  .notice{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:400px){.kpi-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-icon">📋</div>
+    <div class="header-text">
+      <h1>Contratos Menores, Privados y Emergencias
+        <span>Portal de Transparencia · Universidad Complutense de Madrid · 2025–2026</span>
+      </h1>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>Año</label>
+      <div class="tabs" id="yearTabs">
+        <button class="tab active" data-year="2026">2026</button>
+        <button class="tab" data-year="2025">2025</button>
+      </div>
+    </div>
+    <div class="ctrl-group" id="quarterGroup">
+      <label>Trimestre 2026</label>
+      <div class="tabs" id="quarterTabs">
+        <button class="tab active" data-q="Q1">1.er Trim.</button>
+        <button class="tab" data-q="Q2">2.º Trim.</button>
+        <button class="tab" data-q="Q3">3.er Trim.</button>
+        <button class="tab" data-q="Q4" disabled style="opacity:.45;cursor:not-allowed">4.º Trim.</button>
+      </div>
+    </div>
+    <div class="ctrl-group" id="quarterGroup25" style="display:none">
+      <label>Trimestre 2025</label>
+      <div class="tabs" id="quarterTabs25">
+        <button class="tab active" data-q25="Q1">1.er Trim.</button>
+        <button class="tab" data-q25="Q2">2.º Trim.</button>
+        <button class="tab" data-q25="Q3">3.er Trim.</button>
+        <button class="tab" data-q25="Q4">4.º Trim.</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar adjudicatario, objeto…">
+      <button class="s-clear" id="searchClear" style="display:none">✕</button>
+    </div>
+    <div class="export-group">
+      <button class="export-btn btn-xl" id="exportCSV">📥 CSV</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="notice">
+      <span class="notice-icon">📂</span>
+      <div class="notice-body">
+        <strong>Contratos de años anteriores (2018–2024)</strong>
+        <p>Consulta la relación completa de contratos menores de ejercicios anteriores en la Plataforma de Contratación del Sector Público.</p>
+      </div>
+      <a class="notice-link" href="https://www.hacienda.gob.es/es-ES/GobsijCE/Paginas/SearchSijce.aspx" target="_blank" rel="noopener">🔗 Ver en Plataforma</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total contratos</div><div class="kpi-val" id="kpiTotal">—</div><div class="kpi-sub" id="kpiImporte">—</div></div>
+      <div class="kpi"><div class="kpi-label">Servicios</div><div class="kpi-val" id="kpiV">—</div><div class="kpi-sub" id="kpiVImp">—</div></div>
+      <div class="kpi"><div class="kpi-label">Suministros</div><div class="kpi-val" id="kpiS">—</div><div class="kpi-sub" id="kpiSImp">—</div></div>
+      <div class="kpi"><div class="kpi-label">Obras</div><div class="kpi-val" id="kpiO">—</div><div class="kpi-sub" id="kpiOImp">—</div></div>
+    </div>
+
+    <div class="tipo-pills" id="tipoPills">
+      <button class="tipo-pill active" data-tipo="all"><span class="pn" id="pillAllN">77</span> Todos</button>
+      <button class="tipo-pill" data-tipo="V"><span class="pn" id="pillVN">47</span> Servicios</button>
+      <button class="tipo-pill" data-tipo="S"><span class="pn" id="pillSN">28</span> Suministros</button>
+      <button class="tipo-pill" data-tipo="O"><span class="pn" id="pillON">2</span> Obras</button>
+    </div>
+
+    <div class="sec-hdr">
+      <h2 id="secTitle">1.er Trimestre 2026</h2>
+      <span class="sec-meta" id="secMeta"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-col="contrato">Expediente <span class="sort-icon">⇅</span></th>
+            <th data-col="razonSocial">Adjudicatario <span class="sort-icon">▲</span></th>
+            <th data-col="tipo">Tipo</th>
+            <th data-col="titulo">Objeto <span class="sort-icon">⇅</span></th>
+            <th data-col="fechaAdj">Fecha <span class="sort-icon">⇅</span></th>
+            <th data-col="importeTotal">Importe <span class="sort-icon">⇅</span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <div class="pager-info" id="pagerInfo"></div>
+      <div class="page-btns" id="pagerBtns"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Información facilitada por la <strong>Dirección de Contratación Administrativa</strong> ·
+    <a href="https://www.ucm.es/portaldetransparencia/" target="_blank" rel="noopener">Portal de Transparencia UCM</a>
+  </div>
+</div>
+
+<script>
+// ─── DATOS ──────────────────────────────────────────────────────────────────
+const contratos2026Q1 = [
+  {adjudicatario:"B84337047",razonSocial:"AB TRADUKTALIA, S.L.",contrato:"V-MN/2026/000076",fechaAdj:"03/02/2026",titulo:"Contratación servicio traducción técnica",importeTotal:16428.00,tipo:"V"},
+  {adjudicatario:"B18467993",razonSocial:"ACACIO SISTEMAS DE ALARMA, S.L",contrato:"S-MN/2026/000148",fechaAdj:"25/03/2026",titulo:"SISTEMA DE ALARMA AJAX",importeTotal:8059.86,tipo:"S"},
+  {adjudicatario:"B80504673",razonSocial:"AGRICOL INSTALACIONES S.L.",contrato:"V-MN/2026/000023",fechaAdj:"28/01/2026",titulo:"REMODELACION DE GRUPO DE PRESION DE RIEGO",importeTotal:5748.71,tipo:"V"},
+  {adjudicatario:"B83436725",razonSocial:"ALPHATRAD SPAIN",contrato:"V-MN/2026/000010",fechaAdj:"02/02/2026",titulo:"SERVICIO DE TRADUCCIÓN TÉCNICA -OFICINA EUROPEA-",importeTotal:8094.90,tipo:"V"},
+  {adjudicatario:"Z0000099F",razonSocial:"AMERICAN MATHEMATICAL SOCIETY",contrato:"V-MN/2026/000099",fechaAdj:"18/03/2026",titulo:"AMS -CONTEMPORARY MATHEMATICS 2026",importeTotal:2496.00,tipo:"V"},
+  {adjudicatario:"Z0000099F",razonSocial:"AMERICAN MATHEMATICAL SOCIETY",contrato:"V-MN/2026/000100",fechaAdj:"18/03/2026",titulo:"AMS- MEMOIRS OF THE AMS 2026",importeTotal:1248.00,tipo:"V"},
+  {adjudicatario:"B86423621",razonSocial:"ANTARES INSTRUMENTACIÓN S.L",contrato:"V-MN/2026/000043",fechaAdj:"11/02/2026",titulo:"Cápsulas Argón - Arqueometría",importeTotal:1500.40,tipo:"V"},
+  {adjudicatario:"A58417346",razonSocial:"ARANZADI LA LEY SAU",contrato:"V-MN/2026/000078",fechaAdj:"02/03/2026",titulo:"ARANZADI 2026",importeTotal:26894.67,tipo:"V"},
+  {adjudicatario:"B81864803",razonSocial:"AUTOCARES FLOCARBUS, S.L.",contrato:"V-MN/2026/000001",fechaAdj:"03/02/2026",titulo:"Viaje Oporto 21-22 febrero 2026 CM Sta. Mª Europa",importeTotal:8118.00,tipo:"V"},
+  {adjudicatario:"B79072823",razonSocial:"AVANZA MOVILIDAD INTEGRAL S.L.",contrato:"V-MN/2026/000121",fechaAdj:"10/03/2026",titulo:"SERVICIO AUTOCAR ACTIVIDAD ARTICULO 60 APS EN CONJUTOS CORALES",importeTotal:1232.00,tipo:"V"},
+  {adjudicatario:"04156242G",razonSocial:"BEJARANO RODRIGUEZ, TERESA MAR",contrato:"S-MN/2026/000108",fechaAdj:"09/03/2026",titulo:"Placas y camisetas para entrega en el Acto de Honores y Distinciones",importeTotal:2184.23,tipo:"S"},
+  {adjudicatario:"B05356084",razonSocial:"BET 4 HEALTHCARE SL",contrato:"S-MN/2026/000087",fechaAdj:"02/03/2026",titulo:"Pack Holter Edan SE 2003A",importeTotal:4779.50,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"BIOMET 3i DENTAL IBÉRICA S.L.",contrato:"S-MN/2026/000060",fechaAdj:"17/02/2026",titulo:"COMPRA MATERIAL DE IMPLANTES- ZIMVIE",importeTotal:5570.98,tipo:"S"},
+  {adjudicatario:"B01345909",razonSocial:"BIOTECHNOLOGY INSTITUTE S.L.",contrato:"S-MN/2026/000061",fechaAdj:"18/02/2026",titulo:"MATERIAL FUNGIBLE - CL. RESTAURADORA",importeTotal:2891.24,tipo:"S"},
+  {adjudicatario:"B86261096",razonSocial:'BOLIS "R" US TODO PARA OFICINA',contrato:"S-MN/2026/000091",fechaAdj:"03/03/2026",titulo:"PORTANOMBRES METACRILATO ALMACEN",importeTotal:46.10,tipo:"S"},
+  {adjudicatario:"B45339967",razonSocial:"BORDADOS FUENSALIDA, S.L.",contrato:"S-MN/2026/000101",fechaAdj:"18/03/2026",titulo:"ADQUISICIÓN DE 350 BECAS PARA LOS ESTUDIANTES DE LOS MÁSTERES DE LA E.G.",importeTotal:2710.40,tipo:"S"},
+  {adjudicatario:"B45339967",razonSocial:"BORDADOS FUENSALIDA, S.L.",contrato:"S-MN/2026/000145",fechaAdj:"24/03/2026",titulo:"Becas graduación Español como Segunda Lengua",importeTotal:258.94,tipo:"S"},
+  {adjudicatario:"A28315539",razonSocial:"BRUKER ESPAÑOLA, S.A.",contrato:"V-MN/2026/000144",fechaAdj:"24/03/2026",titulo:"Reparación criosonda del equipo de 700 MHz - RMN",importeTotal:34243.06,tipo:"V"},
+  {adjudicatario:"B28205904",razonSocial:"BUREAU VERITAS IBERIA S.L.",contrato:"V-MN/2026/000103",fechaAdj:"06/03/2026",titulo:"VERIFICACION HUELLA CARBONO OFICINA VERDE",importeTotal:2994.75,tipo:"V"},
+  {adjudicatario:"B81829558",razonSocial:"CABO ROCA, S.L.",contrato:"O-MN/2026/000102",fechaAdj:"19/03/2026",titulo:"NUEVA ACOMETIDA SUMINISTRO AGUA A LAS SUBCENTRALES P.CIENCIAS Y MENÉNDEZ P.",importeTotal:4509.43,tipo:"O"},
+  {adjudicatario:"B81829558",razonSocial:"CABO ROCA, S.L.",contrato:"V-MN/2026/000109",fechaAdj:"11/03/2026",titulo:"REPARACIÓN RED ABASTECIMIENTO",importeTotal:9498.53,tipo:"V"},
+  {adjudicatario:"50940476F",razonSocial:"CASTELLANOS, ANDRÉS",contrato:"V-MN/2026/000020",fechaAdj:"13/02/2026",titulo:"Retrato Decana María Victoria Villena",importeTotal:7150.00,tipo:"V"},
+  {adjudicatario:"A78260429",razonSocial:"DECONSA 86",contrato:"V-MN/2026/000067",fechaAdj:"23/02/2026",titulo:"Electrificación mesas Aula 17 Facultad de Informática",importeTotal:5379.32,tipo:"V"},
+  {adjudicatario:"B64076813",razonSocial:"DENIOS, S.L.",contrato:"S-MN/2026/000040",fechaAdj:"10/02/2026",titulo:"Suministro e instalación ventilación técnica ATR",importeTotal:4961.00,tipo:"S"},
+  {adjudicatario:"B87913125",razonSocial:"DIGITALBLACK IMPRESORES S.L",contrato:"S-MN/2026/000079",fechaAdj:"02/03/2026",titulo:"IMPRESION Y SUMINISTROS CUADERNILLOS PAU 2026",importeTotal:11107.80,tipo:"S"},
+  {adjudicatario:"B78949799",razonSocial:"DISINFOR S.L.",contrato:"S-MN/2026/000126",fechaAdj:"19/03/2026",titulo:"Adquisición Synology Disk Station DS925+Servidor NAS",importeTotal:688.28,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"EBSCO INFORMATION SERVICES, S.",contrato:"V-MN/2026/000046",fechaAdj:"12/02/2026",titulo:"SUSCRIPCION BASE DATOS APA PSYCTHERAPY",importeTotal:10164.00,tipo:"V"},
+  {adjudicatario:"A25027145",razonSocial:"ECONOCOM SEMIC, S.A. UNIPERSON",contrato:"S-MN/2026/000007",fechaAdj:"05/03/2026",titulo:"SUMINISTRO ORDENADOR DE CÁLCULO",importeTotal:5045.40,tipo:"S"},
+  {adjudicatario:"A79216651",razonSocial:"EDICIONES FRANCIS LEFEBVRE",contrato:"V-MN/2026/000128",fechaAdj:"20/03/2026",titulo:"F.LEFEBVRE-QMEMENTO-",importeTotal:5114.01,tipo:"V"},
+  {adjudicatario:"A78154861",razonSocial:"EDITORIAL SINTESIS, S.A.",contrato:"V-MN/2026/000137",fechaAdj:"23/03/2026",titulo:"ACCESO EN LINEA BASE DE DATOS EDITORIAS SINTESIS",importeTotal:1696.24,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"EDITORIAL TIRANT LO BLANCH",contrato:"V-MN/2026/000058",fechaAdj:"18/02/2026",titulo:"Nube de Lectura TIRANT",importeTotal:9360.00,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"EDITORIAL TIRANT LO BLANCH",contrato:"V-MN/2026/000059",fechaAdj:"18/02/2026",titulo:"Biblioteca Virtual TIRANT",importeTotal:15746.64,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"EDITORIAL TIRANT LO BLANCH",contrato:"V-MN/2026/000110",fechaAdj:"11/03/2026",titulo:"Revista Tributos Locales",importeTotal:400.00,tipo:"V"},
+  {adjudicatario:"2000000012",razonSocial:"ELSEVIER B.V.",contrato:"V-MN/2026/000107",fechaAdj:"10/03/2026",titulo:"Publicación artículo PR27/25-32480 - Javier Ruiz",importeTotal:5210.00,tipo:"V"},
+  {adjudicatario:"B97332431",razonSocial:"ESPAÑA 3B SCIENTIFIC S.L",contrato:"S-MN/2026/000094",fechaAdj:"09/03/2026",titulo:"CM Simulador RV D. Salud Pública",importeTotal:8421.60,tipo:"S"},
+  {adjudicatario:"B84498955",razonSocial:"FISHER SCIENTIFIC S.L.",contrato:"S-MN/2026/000154",fechaAdj:"27/03/2026",titulo:"Estufa desecadora para el Laboratorio de Geografía Física",importeTotal:1813.49,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"FRAMENET 3, S.L.",contrato:"S-MN/2026/000081",fechaAdj:"25/02/2026",titulo:"Router - Clínica Ortodoncia",importeTotal:47.19,tipo:"S"},
+  {adjudicatario:"G28497048",razonSocial:"FUNDACION AGUSTIN DE BETANCOUR",contrato:"V-MN/2026/000124",fechaAdj:"25/03/2026",titulo:"Encuesta Cátedra Extraordinaria de Movilidad Ciclista",importeTotal:17545.00,tipo:"V"},
+  {adjudicatario:"G26454157",razonSocial:"FUNDACION DIALNET",contrato:"V-MN/2026/000115",fechaAdj:"11/03/2026",titulo:"Suscripción y mantenimiento base de datos ENFISPO biblioteca 2026",importeTotal:2541.00,tipo:"V"},
+  {adjudicatario:"B88552989",razonSocial:"GUILLERMO ESCOLAR EDITOR, S.L.",contrato:"V-MN/2026/000041",fechaAdj:"11/02/2026",titulo:'Edición libro "Chino intermedio: claves gramaticales y ejercicios"',importeTotal:1800.00,tipo:"V"},
+  {adjudicatario:"01926870E",razonSocial:"HERRANZ GONZALEZ, DAVID",contrato:"S-MN/2026/000038",fechaAdj:"09/02/2026",titulo:"Carteles para la Feria de Máster 2026",importeTotal:704.22,tipo:"S"},
+  {adjudicatario:"B16565749",razonSocial:"IMAGINE CONTENT, S.L.",contrato:"V-MN/2026/000146",fechaAdj:"24/03/2026",titulo:"ACCESO EN LÍNEA A BASE DE DATOS DIGITALIA HISPANICA",importeTotal:1641.12,tipo:"V"},
+  {adjudicatario:"B50953520",razonSocial:"IMBIODENT",contrato:"S-MN/2026/000055",fechaAdj:"16/02/2026",titulo:"CM 20 Kits de líquido - Clínica Cirugía",importeTotal:1430.00,tipo:"S"},
+  {adjudicatario:"A80192727",razonSocial:"INFORMA, INFORMACION ECONOMICA",contrato:"V-MN/2026/000105",fechaAdj:"12/03/2026",titulo:"Suscripción Base de Datos SABI",importeTotal:14520.00,tipo:"V"},
+  {adjudicatario:"B80299191",razonSocial:"INST. Y MANTENIMIENTO MAGAR, S",contrato:"S-MN/2026/000133",fechaAdj:"25/03/2026",titulo:"ADQUISICION DE DOS TERMOS ELECTRICOS DE 30 Y 50 LITROS.",importeTotal:274.29,tipo:"S"},
+  {adjudicatario:"B82281064",razonSocial:"INSTALACIONES ELECTRICAS VALDE",contrato:"V-MN/2026/000097",fechaAdj:"12/03/2026",titulo:"SUSTITUCION LUMINARIAS SEGUNDA PLANTA",importeTotal:17242.50,tipo:"V"},
+  {adjudicatario:"47534422T",razonSocial:"JORGE ESTEBAN CUESTA (COM. CUES)",contrato:"S-MN/2026/000086",fechaAdj:"02/03/2026",titulo:"REGLETAS ALMACEN",importeTotal:121.88,tipo:"S"},
+  {adjudicatario:"W0281641A",razonSocial:"LAERDAL MEDICAL, AS",contrato:"S-MN/2026/000093",fechaAdj:"03/03/2026",titulo:"CM Maniquí BB-RCP D. Salud Pública",importeTotal:1579.01,tipo:"S"},
+  {adjudicatario:"B58521147",razonSocial:"LEICA MICROSYSTEMS",contrato:"V-MN/2026/000026",fechaAdj:"02/02/2026",titulo:"Workstation para microscopio confocal - Citometría",importeTotal:17545.00,tipo:"V"},
+  {adjudicatario:"A28389484",razonSocial:"MEDTRONIC IBERICA, S.A.",contrato:"S-MN/2026/000135",fechaAdj:"23/03/2026",titulo:"Marcapasos con cables 85cm",importeTotal:2095.50,tipo:"S"},
+  {adjudicatario:"B79184115",razonSocial:"MERCK LIFE SCIENCE SLU",contrato:"S-MN/2026/000056",fechaAdj:"16/02/2026",titulo:"Depósito de polietileno de fondo cónico y opaco-Millipore-GFM",importeTotal:1735.75,tipo:"S"},
+  {adjudicatario:"A83369512",razonSocial:"MOODY'S ANALYTICS SPAIN SA",contrato:"V-MN/2026/000073",fechaAdj:"03/03/2026",titulo:"SUSCRIPCION BASE DE DATOS ORBIS",importeTotal:42350.00,tipo:"V"},
+  {adjudicatario:"B28576148",razonSocial:"MUDANZAS INTERNACIONALES CAR,",contrato:"V-MN/2026/000130",fechaAdj:"19/03/2026",titulo:"TRASLADO DE 162 URNAS Y 79 CABINAS ELECTORALES - ELECCIONES CLAUSTRO 2026",importeTotal:10212.40,tipo:"V"},
+  {adjudicatario:"B64385305",razonSocial:"MUNICONBEL, S.L.",contrato:"V-MN/2026/000138",fechaAdj:"23/03/2026",titulo:"ACCESO EN LINEA BASE DE DATOS EDITORAL GRAO",importeTotal:3154.32,tipo:"V"},
+  {adjudicatario:"B82560947",razonSocial:"OFIPAPEL CENTER. S.L.",contrato:"S-MN/2026/000141",fechaAdj:"24/03/2026",titulo:"Compra destructora de papel Dpto. Fisioterapia",importeTotal:158.51,tipo:"S"},
+  {adjudicatario:"B82024688",razonSocial:"OLCO GESTION S.L.",contrato:"V-MN/2026/000116",fechaAdj:"12/03/2026",titulo:"Electrificación mesas de la Biblioteca (Fac. Filología)",importeTotal:3993.00,tipo:"V"},
+  {adjudicatario:"2000004220",razonSocial:"POLYFAB3D SAS",contrato:"V-MN/2026/000037",fechaAdj:"09/02/2026",titulo:"Máquina de FDM de gran formato-Taller de Delineación",importeTotal:2952.14,tipo:"V"},
+  {adjudicatario:"A82856667",razonSocial:"PORTAL DERECHO, S.A.",contrato:"V-MN/2026/000029",fechaAdj:"03/02/2026",titulo:"REVISTA BIBLIOTECA",importeTotal:343.46,tipo:"V"},
+  {adjudicatario:"B80121676",razonSocial:"PROLISER, S.L.",contrato:"O-MN/2026/000112",fechaAdj:"16/03/2026",titulo:"DERECHO. REPARACIÓN PASO PEATONES ENTRADA PRINCIPAL",importeTotal:37535.89,tipo:"O"},
+  {adjudicatario:"09023127C",razonSocial:"SALGUERO LLANEZ, JOSE ANTONIO",contrato:"V-MN/2026/000080",fechaAdj:"25/02/2026",titulo:"Cuadro oleo Decano Eugenio Lujan",importeTotal:6490.90,tipo:"V"},
+  {adjudicatario:"B84552793",razonSocial:"SERVICIOS PUBLICITARIOS ISGAR,",contrato:"S-MN/2026/000117",fechaAdj:"12/03/2026",titulo:"Suministro de 200 becas de graduación (Facultad de Filología)",importeTotal:980.10,tipo:"S"},
+  {adjudicatario:"B86540465",razonSocial:"SIC3 COMUNICACION EN VIVO!",contrato:"V-MN/2026/000072",fechaAdj:"11/03/2026",titulo:"EVENTO DE DIVULGACION Y DIFUSION DE LA OTC",importeTotal:14786.20,tipo:"V"},
+  {adjudicatario:"B84629666",razonSocial:"SIGMA-SIGCAL CONSULTORES, S.L.",contrato:"V-MN/2026/000090",fechaAdj:"03/03/2026",titulo:"GESTIÓN DE CALIDAD CAIS - ICTS UCM",importeTotal:13692.36,tipo:"V"},
+  {adjudicatario:"B79409082",razonSocial:"SISTEMAS INFORMATICOS EUROPEOS",contrato:"V-MN/2026/000016",fechaAdj:"26/01/2026",titulo:"Estación de trabajo - Taller Mecánico",importeTotal:10956.55,tipo:"V"},
+  {adjudicatario:"B86195922",razonSocial:"SOCIEDAD GESTORA PLATAFORMA TE",contrato:"V-MN/2026/000032",fechaAdj:"12/01/2026",titulo:"Acceso a base de datos Kiosko y más 2026",importeTotal:7165.86,tipo:"V"},
+  {adjudicatario:"A79515672",razonSocial:"SOLANA E HIJOS ARTES GRAFICAS,",contrato:"S-MN/2026/000027",fechaAdj:"03/02/2026",titulo:"Impresión talonario propuesta de trabajo CCMM",importeTotal:1283.21,tipo:"S"},
+  {adjudicatario:"Z0000057B",razonSocial:"SPRINGER CUSTOMER SERVICE CEN.",contrato:"S-MN/2026/000034",fechaAdj:"05/02/2026",titulo:"Adquisición colección Synthesis Collection of Technology año copyright 2026",importeTotal:1084.20,tipo:"S"},
+  {adjudicatario:"Z0000057B",razonSocial:"SPRINGER CUSTOMER SERVICE CEN.",contrato:"V-MN/2026/000044",fechaAdj:"26/02/2026",titulo:"SPRINGER 2026",importeTotal:14745.24,tipo:"V"},
+  {adjudicatario:"Z0000057B",razonSocial:"SPRINGER CUSTOMER SERVICE CEN.",contrato:"V-MN/2026/000074",fechaAdj:"02/03/2026",titulo:"SPRINGER AT 2026",importeTotal:136385.56,tipo:"V"},
+  {adjudicatario:"B63797559",razonSocial:"SYNTEGON TELSTAR TECHNOLOGIES,",contrato:"V-MN/2026/000143",fechaAdj:"24/03/2026",titulo:"Cabina de flujo laminar - Plataforma Animalario",importeTotal:9927.02,tipo:"V"},
+  {adjudicatario:"B87147898",razonSocial:"TREELOGY MEDICAL MARKETING S.L",contrato:"V-MN/2026/000024",fechaAdj:"02/02/2026",titulo:"Maquetación Informe CE Patología y MA",importeTotal:9196.00,tipo:"V"},
+  {adjudicatario:"A81608077",razonSocial:"T-SYSTEMS ITC IBERIA SAU",contrato:"V-MN/2026/000065",fechaAdj:"19/02/2026",titulo:"Servicio en la nube para A09 - 1st Summer School on AI Cátedra Cibersegurid",importeTotal:4999.99,tipo:"V"},
+  {adjudicatario:"A81608077",razonSocial:"T-SYSTEMS ITC IBERIA SAU",contrato:"V-MN/2026/000119",fechaAdj:"16/03/2026",titulo:"29743 Serv de computación en la nube First Summer School on Advances in 6G",importeTotal:14997.54,tipo:"V"},
+  {adjudicatario:"B47401153",razonSocial:"TUDEOIL S.L.",contrato:"S-MN/2026/000025",fechaAdj:"03/02/2026",titulo:"Suministro de 60 sacos de carbón para talleres Escultura",importeTotal:1277.76,tipo:"S"},
+  {adjudicatario:"2000001333",razonSocial:"UNIV. OXFORD - CHANCELLOR, MAS",contrato:"V-MN/2026/000052",fechaAdj:"16/02/2026",titulo:"Acceso a colecciones Oxford Handbooks (Classical, Literature, Linguists)",importeTotal:4294.16,tipo:"V"},
+  {adjudicatario:"B62865217",razonSocial:"VERO SOFTWARE IBERIA SLU",contrato:"V-MN/2026/000017",fechaAdj:"26/01/2026",titulo:"Software contro y procesado imágenes - Taller Mecánico",importeTotal:24038.74,tipo:"V"},
+  {adjudicatario:"B67077198",razonSocial:"Zygoma ZAGA Centers SL",contrato:"S-MN/2026/000050",fechaAdj:"16/02/2026",titulo:"36 Bloques de resina D1 / 36 Bloques de resina D3",importeTotal:2570.04,tipo:"S"}
+];
+
+const contratos2026Q3 = [
+  {adjudicatario:"47456224W",razonSocial:"47456224W",contrato:"V-MN/2026/000234",fechaAdj:"",titulo:"SERVICIOS COMUNES. CONTRATO MENOR SUSTITUCION Y REPARACION PERSIANAS FAC FA",importeTotal:18035.05,tipo:"V"},
+  {adjudicatario:"51059090X",razonSocial:"51059090X",contrato:"V-MN/2026/000446",fechaAdj:"",titulo:"mudanza pabellón 3º",importeTotal:17146.91,tipo:"V"},
+  {adjudicatario:"80097458G",razonSocial:"80097458G",contrato:"V-MN/2026/000469",fechaAdj:"",titulo:"Elaboración videos sensibilización Tecnologías accesibles Cátedra ONCE",importeTotal:5830.0,tipo:"V"},
+  {adjudicatario:"A25027145",razonSocial:"A25027145",contrato:"S-MN/2026/000447",fechaAdj:"",titulo:"Sistema de Grabación H. Gregorio Marañón_Medicina Legal",importeTotal:1851.0,tipo:"S"},
+  {adjudicatario:"A26019992",razonSocial:"A26019992",contrato:"O-MN/2026/000279",fechaAdj:"",titulo:"C.MONCLOA-REPARACIÓN DE SOCAVONES EN LOS JARDINES",importeTotal:8488.91,tipo:"O"},
+  {adjudicatario:"A28970614",razonSocial:"A28970614",contrato:"O-MN/2026/000334",fechaAdj:"",titulo:"RECTORADO. RENOVACIÓN ASEOS PLANTA SÓTANO",importeTotal:44591.5,tipo:"O"},
+  {adjudicatario:"A47237516",razonSocial:"A47237516",contrato:"O-MN/2026/000388",fechaAdj:"",titulo:"F.FISICAS- MEJORA DE LA ACÚSTICA EN EL AULA M3",importeTotal:35024.77,tipo:"O"},
+  {adjudicatario:"A59888206",razonSocial:"A59888206",contrato:"S-MN/2026/000461",fechaAdj:"",titulo:"Adquisición de facsímil para Biblioteca F. Geografía e Historia",importeTotal:2925.0,tipo:"S"},
+  {adjudicatario:"A60470127",razonSocial:"A60470127",contrato:"V-MN/2026/000294",fechaAdj:"",titulo:"INSPECCIÓN PERIÓDICA POR ORG. CONTROL AUT. EN LOS CENTROS DE LA UCM",importeTotal:18089.5,tipo:"V"},
+  {adjudicatario:"A60470127",razonSocial:"A60470127",contrato:"V-MN/2026/000294",fechaAdj:"",titulo:"INSPECCIÓN PERIÓDICA POR ORG. CONTROL AUT. EN LOS CENTROS DE LA UCM",importeTotal:18089.5,tipo:"V"},
+  {adjudicatario:"A65208084",razonSocial:"A65208084",contrato:"O-MN/2026/000417",fechaAdj:"",titulo:"RELACIONES LABORALES: ACONDICIONAMIENTO DE JARDÍN PATIO",importeTotal:21946.67,tipo:"O"},
+  {adjudicatario:"A78159738",razonSocial:"A78159738",contrato:"S-MN/2026/000473",fechaAdj:"",titulo:"Plastificadora SD Biologia Celular e Histologia",importeTotal:73.37,tipo:"S"},
+  {adjudicatario:"A79486833",razonSocial:"A79486833",contrato:"O-MN/2026/000440",fechaAdj:"",titulo:"R.LABORALES- OBRA CLIMATIZACIÓN, DCHOS SECRETARÍA CONSERJERÍA Y GERENCIA",importeTotal:7864.98,tipo:"O"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"V-MN/2026/000451",fechaAdj:"",titulo:"IMPRESION MATERIALES DIDACTICOS JORNADA CIENTIFICA INSTITUTO DE LA MUJER",importeTotal:300.08,tipo:"V"},
+  {adjudicatario:"B02338630",razonSocial:"B02338630",contrato:"V-MN/2026/000418",fechaAdj:"",titulo:"Excavación arqueológica de sondeos manuales \"El Acequión\"-Luis Benítez",importeTotal:23248.7,tipo:"V"},
+  {adjudicatario:"B02482826",razonSocial:"B02482826",contrato:"V-MN/2026/000415",fechaAdj:"",titulo:"Servicio limpieza yacimiento \"El Acequión\"- Luis Benítez de Lugo",importeTotal:30080.6,tipo:"V"},
+  {adjudicatario:"B05446638",razonSocial:"B05446638",contrato:"V-MN/2026/000423",fechaAdj:"",titulo:"REPARACIÓN PERSIANAS FACULTAD DE MEDICINA",importeTotal:4500.0,tipo:"V"},
+  {adjudicatario:"B10953958",razonSocial:"B10953958",contrato:"S-MN/2026/000456",fechaAdj:"",titulo:"CONTRATO MENOR LICENCIAS STATA PARA ESTUDIANTES",importeTotal:1399.74,tipo:"S"},
+  {adjudicatario:"B18467993",razonSocial:"B18467993",contrato:"S-MN/2026/000379",fechaAdj:"",titulo:"SISTEMA DE ALARMA EDIFICIO \"CUARTEL DE INVALIDOS - ESCORIAL\"",importeTotal:2836.85,tipo:"S"},
+  {adjudicatario:"B21811112",razonSocial:"B21811112",contrato:"V-MN/2026/000353",fechaAdj:"",titulo:"FORMACION FABRICA - CURSO 2026-27",importeTotal:2998.0,tipo:"V"},
+  {adjudicatario:"B23896608",razonSocial:"B23896608",contrato:"V-MN/2026/000414",fechaAdj:"",titulo:"ELABORACION DE FOLLETOS INFORMATIVOS PARA DIFUSION DE CONGRESOS, REUNIONES",importeTotal:4874.0,tipo:"V"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2026/000367",fechaAdj:"",titulo:"CONTRATO MENOR ADQUISICIÓN IMPRESORA MULTIFUNCIÓN LASERJET SECCIÓN PERSONAL",importeTotal:853.05,tipo:"S"},
+  {adjudicatario:"B28954170",razonSocial:"B28954170",contrato:"V-MN/2026/000369",fechaAdj:"",titulo:"Reparación espectrómetro de masas  Q-Exactive HF - PROTEÓMICA",importeTotal:29198.87,tipo:"V"},
+  {adjudicatario:"B45918646",razonSocial:"B45918646",contrato:"S-MN/2026/000450",fechaAdj:"",titulo:"CAMARA PARA TELESCOPIO S.DPTAL ASTRONOMIA",importeTotal:179.45,tipo:"S"},
+  {adjudicatario:"B50162817",razonSocial:"B50162817",contrato:"S-MN/2026/000429",fechaAdj:"",titulo:"SUMINISTRO PANELES RADIOGRAFÍA DIGITAL DIRECTA DR",importeTotal:1148.83,tipo:"S"},
+  {adjudicatario:"B50162817",razonSocial:"B50162817",contrato:"S-MN/2026/000431",fechaAdj:"",titulo:"SUMINISTRO FLUOROSCOPIO ARCO C",importeTotal:1795.34,tipo:"S"},
+  {adjudicatario:"B64471840",razonSocial:"B64471840",contrato:"S-MN/2026/000365",fechaAdj:"",titulo:"SUSTITUCIÓN DE LUMINARIAS EN ESPACIOS DE LA FACULTAD DE EDUCACIÓN-CFP",importeTotal:1498.95,tipo:"S"},
+  {adjudicatario:"B66589961",razonSocial:"B66589961",contrato:"S-MN/2026/000428",fechaAdj:"",titulo:"ADQUISICIÓN INSTRUMENTOS MUSICALES",importeTotal:874.59,tipo:"S"},
+  {adjudicatario:"B75619353",razonSocial:"B75619353",contrato:"S-MN/2026/000404",fechaAdj:"",titulo:"AE 32752-ADQUISICIÓN DE MATERIAL PARA ASISTENTES: II CONGRESO INTERNACIONAL",importeTotal:378.97,tipo:"S"},
+  {adjudicatario:"B78124815",razonSocial:"B78124815",contrato:"S-MN/2026/000335",fechaAdj:"",titulo:"SUM. E INST. EXTINTORES PARA MANTENIMIENTO SEGURIDAD CONTRA INCENDIOS UCM",importeTotal:17537.26,tipo:"S"},
+  {adjudicatario:"B81477259",razonSocial:"B81477259",contrato:"S-MN/2026/000448",fechaAdj:"",titulo:"Adquisición material fungible práctica de inyección intramuscular y sondaje",importeTotal:2094.32,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2026/000400",fechaAdj:"",titulo:"Adquisición Mac Mini SIC",importeTotal:1732.55,tipo:"S"},
+  {adjudicatario:"B82205030",razonSocial:"B82205030",contrato:"S-MN/2026/000397",fechaAdj:"",titulo:"MAQUINA AIREADORA DE CESPED",importeTotal:5451.05,tipo:"S"},
+  {adjudicatario:"B82557125",razonSocial:"B82557125",contrato:"S-MN/2026/000458",fechaAdj:"",titulo:"Adquisición de carro de cromo para transporte de muestras - BEE",importeTotal:426.0,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2026/000393",fechaAdj:"",titulo:"Encuadernadora. Depto. Cirugía",importeTotal:190.45,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"V-MN/2026/000395",fechaAdj:"",titulo:"Modificacion de sistema de audio de aulas 6-7-9-10 Facultad de Informática",importeTotal:4743.2,tipo:"V"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"V-MN/2026/000492",fechaAdj:"",titulo:"Reorganización de la instalación audiovisual de las Aulas 12,13 y 14 en FDI",importeTotal:4642.77,tipo:"V"},
+  {adjudicatario:"B83636829",razonSocial:"B83636829",contrato:"V-MN/2026/000378",fechaAdj:"",titulo:"SERVICIO DE COMUNICACIÓN CENTRO EXCELENCIA \"PRESS FORWARD\"",importeTotal:6050.0,tipo:"V"},
+  {adjudicatario:"B84374982",razonSocial:"B84374982",contrato:"S-MN/2026/000462",fechaAdj:"",titulo:"ADQUISICIÓN DE UN ANDAMIO DE ALUMINIO PARA TRABAJOS AREA MANTENIMIENTO",importeTotal:1942.62,tipo:"S"},
+  {adjudicatario:"B84374982",razonSocial:"B84374982",contrato:"S-MN/2026/000462",fechaAdj:"",titulo:"ADQUISICIÓN DE UN ANDAMIO DE ALUMINIO PARA TRABAJOS AREA MANTENIMIENTO",importeTotal:1942.62,tipo:"S"},
+  {adjudicatario:"B84470020",razonSocial:"B84470020",contrato:"V-MN/2026/000411",fechaAdj:"",titulo:"PRESTACION SERVICIO INTERPRETACION SIMULTANEA INGLES-ESPAÑOL JORNADA CIENTI",importeTotal:2456.3,tipo:"V"},
+  {adjudicatario:"B85130904",razonSocial:"B85130904",contrato:"V-MN/2026/000468",fechaAdj:"",titulo:"Impresión libro: \"El 27 en contrucción...\"",importeTotal:400.0,tipo:"V"},
+  {adjudicatario:"B85547719",razonSocial:"B85547719",contrato:"S-MN/2026/000386",fechaAdj:"",titulo:"SUMINISTRO E INSTALACION DE TATAMI DE 320 M2 PARA SALA MUSCULACION ID SUR",importeTotal:8518.4,tipo:"S"},
+  {adjudicatario:"B85776276",razonSocial:"B85776276",contrato:"S-MN/2026/000387",fechaAdj:"",titulo:"Mobiliario Despacho Inundación. Dpto. Fisiología",importeTotal:1800.47,tipo:"S"},
+  {adjudicatario:"B85893493",razonSocial:"B85893493",contrato:"V-MN/2026/000370",fechaAdj:"",titulo:"CDU EN LINEA 27-28-29",importeTotal:3868.8,tipo:"V"},
+  {adjudicatario:"B86416153",razonSocial:"B86416153",contrato:"V-MN/2026/000407",fechaAdj:"",titulo:"LUCERNARIO PAVES",importeTotal:6048.75,tipo:"V"},
+  {adjudicatario:"B86850344",razonSocial:"B86850344",contrato:"S-MN/2026/000339",fechaAdj:"",titulo:"AUDIÓMETRO Y TIMPANÓMETRO",importeTotal:7130.65,tipo:"S"},
+  {adjudicatario:"B86867355",razonSocial:"B86867355",contrato:"O-MN/2026/000402",fechaAdj:"",titulo:"PISCINA ALMUDENA. SUSTITUCIÓN DE EQUIPO DE FILTRACIÓN",importeTotal:27504.06,tipo:"O"},
+  {adjudicatario:"B87335253",razonSocial:"B87335253",contrato:"O-MN-2026-000361",fechaAdj:"",titulo:"DIVERSAS ACTUACIONES RECTORADO",importeTotal:27055.5,tipo:"O"},
+  {adjudicatario:"B87473880",razonSocial:"B87473880",contrato:"S-MN/2026/000479",fechaAdj:"",titulo:"Taladro quirúrgico multifunción para TP Podología Médico Quirúrgica del pie",importeTotal:1615.35,tipo:"S"},
+  {adjudicatario:"B87861365",razonSocial:"B87861365",contrato:"O-MN/2026/000410",fechaAdj:"",titulo:"ESTADÍSTICA. REHABILITACIÓN SALA JUNTAS",importeTotal:27830.0,tipo:"O"},
+  {adjudicatario:"B87861365",razonSocial:"B87861365",contrato:"O-MN/2026/000420",fechaAdj:"",titulo:"ESTADÍSTICA. REHABILITACIÓN SALA SÓTANO 2",importeTotal:24673.11,tipo:"O"},
+  {adjudicatario:"B87913125",razonSocial:"B87913125",contrato:"S-MN/2026/000373",fechaAdj:"",titulo:"SUMINISTRO MATERIAL CORPORATIVO UCM",importeTotal:9358.14,tipo:"S"},
+  {adjudicatario:"B88552989",razonSocial:"B88552989",contrato:"V-MN/2026/000405",fechaAdj:"",titulo:"Composición y corrección libro \"Opúsculos morales\"",importeTotal:500.0,tipo:"V"},
+  {adjudicatario:"B97680920",razonSocial:"B97680920",contrato:"S-MN/2026/000406",fechaAdj:"",titulo:"Material para congresos (Proyecto Instituto de las Mujeres)",importeTotal:309.52,tipo:"S"},
+  {adjudicatario:"DE129442088",razonSocial:"DE129442088",contrato:"S-MN/2026/000383",fechaAdj:"",titulo:"EXULUS-SE1 Spatial Light Modulator",importeTotal:7342.49,tipo:"S"},
+  {adjudicatario:"DE178430879",razonSocial:"DE178430879",contrato:"S-MN/2026/000363",fechaAdj:"",titulo:"Magnetómetro Fluxgate",importeTotal:6267.8,tipo:"S"},
+  {adjudicatario:"DE209719094",razonSocial:"DE209719094",contrato:"V-MN/2026/000416",fechaAdj:"",titulo:"REVISTAS NATURE Y BOOK SERIES 2027",importeTotal:74243.68,tipo:"V"},
+  {adjudicatario:"DE209719094",razonSocial:"DE209719094",contrato:"V-MN/2026/000445",fechaAdj:"",titulo:"SPRINGER AT 2027",importeTotal:138629.94,tipo:"V"},
+  {adjudicatario:"DE263758100",razonSocial:"DE263758100",contrato:"S-MN/2026/000436",fechaAdj:"",titulo:"INST 64 -ADQUISICIÓN DE UN NANOINYECTOR",importeTotal:3690.5,tipo:"S"},
+  {adjudicatario:"DK33504004",razonSocial:"DK33504004",contrato:"S-MN/2026/000382",fechaAdj:"",titulo:"Suministro de de dispositivo neuromarketing Master Comunicación Corporativa",importeTotal:16492.3,tipo:"S"},
+  {adjudicatario:"E47434634",razonSocial:"E47434634",contrato:"V-MN/2026/000380",fechaAdj:"",titulo:"4171T SERVICIO DE TAXIDERMIA",importeTotal:5929.0,tipo:"V"},
+  {adjudicatario:"F01609809",razonSocial:"F01609809",contrato:"V-MN/2026/000434",fechaAdj:"",titulo:"ASISTENCIA TÉCNICA  INFORME DE DIAGNÓSTICO DEL III PLAN DE IGUALDAD UCM",importeTotal:5384.5,tipo:"V"},
+  {adjudicatario:"F82754797",razonSocial:"F82754797",contrato:"V-MN/2026/000421",fechaAdj:"",titulo:"Labores de excavación arqueológica Necrópolis de El Toro - Luis Benítez",importeTotal:13310.0,tipo:"V"},
+  {adjudicatario:"FR01193317666",razonSocial:"FR01193317666",contrato:"V-MN/2026/000389",fechaAdj:"",titulo:"Publicación \"Cervantes y los perros\"",importeTotal:400.0,tipo:"V"},
+  {adjudicatario:"FR40180089013",razonSocial:"FR40180089013",contrato:"V-MN/2026/000438",fechaAdj:"",titulo:"Renovación suscripción Acceso Base de Datos FRANTEXT",importeTotal:384.8,tipo:"V"},
+  {adjudicatario:"G78091121",razonSocial:"G78091121",contrato:"S-MN/2026/000398",fechaAdj:"",titulo:"Adquisición de dos libros electrónicos publicados por la AEFI",importeTotal:45.0,tipo:"S"},
+  {adjudicatario:"G83727016",razonSocial:"G83727016",contrato:"S-MN/2026/000358",fechaAdj:"",titulo:"CM Pulmón EV cerdo D. Salud Pública",importeTotal:1323.74,tipo:"S"},
+  {adjudicatario:"N0085886J",razonSocial:"N0085886J",contrato:"S-MN/2026/000368",fechaAdj:"",titulo:"180 Horquillas Modjaw - Clínica Restauradora",importeTotal:762.3,tipo:"S"},
+  {adjudicatario:"NL005033019B01",razonSocial:"NL005033019B01",contrato:"V-MN/2026/000359",fechaAdj:"",titulo:"Contrato privado y publicaciones Elservier 2026 - Biblioteca",importeTotal:52390.0,tipo:"V"},
+  {adjudicatario:"NL005033019B01",razonSocial:"NL005033019B01",contrato:"V-MN/2026/000366",fechaAdj:"",titulo:"REAXYS (agosto 26 a julio 27)",importeTotal:58685.0,tipo:"V"},
+  {adjudicatario:"PT514728922",razonSocial:"PT514728922",contrato:"S-MN/2026/000390",fechaAdj:"",titulo:"Sismografo raspberry shake RS3D geodespal",importeTotal:2123.55,tipo:"S"},
+  {adjudicatario:"US392053855",razonSocial:"US392053855",contrato:"V-MN/2026/000437",fechaAdj:"",titulo:"Renovación acceso a Base de Datos (ProQuest)",importeTotal:49576.37,tipo:"V"}
+];
+const contratos2026Q2 = [
+  {adjudicatario:"01926870E",razonSocial:"01926870E",contrato:"V-MN/2026/000308",fechaAdj:"",titulo:"Impresión carteles publicidad Grado de estudios Semíticos e Islámicos",importeTotal:36.3,tipo:"V"},
+  {adjudicatario:"01926870E",razonSocial:"01926870E",contrato:"V-MN/2026/000337",fechaAdj:"",titulo:"Roll Up y 400 dípticos, publicidad grado Ling. y lenguas aplicadas",importeTotal:232.32,tipo:"V"},
+  {adjudicatario:"01933996H",razonSocial:"01933996H",contrato:"V-MN/2026/000267",fechaAdj:"",titulo:"DISEÑO Y ADAPTACION CARTEL DIVERSOS FORMATOS INSTITUTO DE LAS MUJERES",importeTotal:556.6,tipo:"V"},
+  {adjudicatario:"02797536T",razonSocial:"02797536T",contrato:"V-MN/2026/000219",fechaAdj:"",titulo:"TRADUCCIÓN Y REVISIÓN DE ARTÍCULOS DEL ESPAÑOL AL INGLES",importeTotal:11680,tipo:"V"},
+  {adjudicatario:"06557784R",razonSocial:"06557784R",contrato:"V-MN/2026/000272",fechaAdj:"",titulo:"Alojamiento arqueólogos yacimiento ULACA 2026 Bar Polivalente (Solosancho)",importeTotal:14520,tipo:"V"},
+  {adjudicatario:"15459917F",razonSocial:"15459917F",contrato:"V-MN/2026/000236",fechaAdj:"",titulo:"SERVICIO TÉCNICO URGENTE SIMULADORES PRIMERAS 96 SESIONES HOSPITALES",importeTotal:4994.88,tipo:"V"},
+  {adjudicatario:"NL005033019B01",razonSocial:"NL005033019B01",contrato:"V-MN/2025/000230",fechaAdj:"",titulo:"PUBLICAC.SERIADAS ELSEVIER 26,27,28",importeTotal:76397.15,tipo:"V"},
+  {adjudicatario:"NL005033019B01",razonSocial:"NL005033019B01",contrato:"V-MN/2026/000077",fechaAdj:"",titulo:"Acceso a la plataforma Clinical Key Biblioteca 2026",importeTotal:15600,tipo:"V"},
+  {adjudicatario:"NL005033019B01",razonSocial:"NL005033019B01",contrato:"V-MN/2026/000132",fechaAdj:"",titulo:"SUSCRIPCIÓN A BASE DE DATOS \"API\" DE SCOPUS PARA LA BIBLIOTECA DE LA UCM",importeTotal:24853.73,tipo:"V"},
+  {adjudicatario:"DE136320747",razonSocial:"DE136320747",contrato:"V-MN/2026/000161",fechaAdj:"",titulo:"Edición y publicación \"Historia de las Indias Orientales\"",importeTotal:3952,tipo:"V"},
+  {adjudicatario:"ESQ2818014I",razonSocial:"ESQ2818014I",contrato:"V-MN/2026/000064",fechaAdj:"",titulo:"JSTOR 2026",importeTotal:12926.7,tipo:"V"},
+  {adjudicatario:"DE353057045",razonSocial:"DE353057045",contrato:"V-MN/2026/000322",fechaAdj:"",titulo:"4171T - SERVICIO SECUENCIACIÓN DE GENOMAS DE 450 MUESTRAS DE URRACA",importeTotal:60276.15,tipo:"V"},
+  {adjudicatario:"IT02975090990",razonSocial:"IT02975090990",contrato:"S-MN/2026/000282",fechaAdj:"",titulo:"30399 Celda electroquímica",importeTotal:8344.8,tipo:"S"},
+  {adjudicatario:"21013033A",razonSocial:"21013033A",contrato:"V-MN/2026/000218",fechaAdj:"",titulo:"REALIZACION VIDEO PROYECTO ENTRE COMPASES (COMPROMET) CÁTEDRA PRO+TEJER",importeTotal:4235,tipo:"V"},
+  {adjudicatario:"21667107A",razonSocial:"21667107A",contrato:"V-MN/2026/000276",fechaAdj:"",titulo:"TRANSCRIPCION DE ENTREVISTAS Y GRUPOS DE DISCUSIÓN PROYECTO I+D 30946",importeTotal:1827.1,tipo:"V"},
+  {adjudicatario:"23863707B",razonSocial:"23863707B",contrato:"V-MN/2026/000163",fechaAdj:"",titulo:"CATEDRA EXTRAORDINARIA PRO+TEJER ELABORACION LOGO (COMPROMET)",importeTotal:786.5,tipo:"V"},
+  {adjudicatario:"47534422T",razonSocial:"47534422T",contrato:"S-MN/2026/000213",fechaAdj:"",titulo:"PENDRIVES 8 GB",importeTotal:32.82,tipo:"S"},
+  {adjudicatario:"50161372M",razonSocial:"50161372M",contrato:"V-MN/2026/000172",fechaAdj:"",titulo:"Tapizado de sillones Facultad de Filología",importeTotal:4145.46,tipo:"V"},
+  {adjudicatario:"51061045X",razonSocial:"51061045X",contrato:"V-MN/2026/000300",fechaAdj:"",titulo:"ARQUEOLOGO PARA OBRA DE URBANIZACION DE SOMOSAGUAS",importeTotal:5929,tipo:"V"},
+  {adjudicatario:"52386461M",razonSocial:"52386461M",contrato:"V-MN/2026/000252",fechaAdj:"",titulo:"COMUNICACION Y DIFUSION SEMINARIO SALUD DIGITAL INSTITUTO DE LAS MUJERES",importeTotal:1999.99,tipo:"V"},
+  {adjudicatario:"A08480519",razonSocial:"A08480519",contrato:"S-MN/2026/000313",fechaAdj:"",titulo:"S-MN/2026 Adquisición de material inventariable para el desarrollo de las prácticas de la asignatura Óptica Biomédica",importeTotal:1533.31,tipo:"S"},
+  {adjudicatario:"A08606592",razonSocial:"A08606592",contrato:"V-MN/2026/000175",fechaAdj:"",titulo:"Adquisición de 100 cubitos de cuarzo-Paleomagnetismo",importeTotal:2855.6,tipo:"S"},
+  {adjudicatario:"A28517308",razonSocial:"A28517308",contrato:"V-MN/2026/000152",fechaAdj:"",titulo:"CONTRATO MENOR INSTALACION SISTEMAS DETECCION GAS EN LABOR. MICROBIOLOGIA",importeTotal:13352.19,tipo:"V"},
+  {adjudicatario:"A28692259",razonSocial:"A28692259",contrato:"S-MN/2026/000295",fechaAdj:"",titulo:"Suministro de 2 estanterías acero inoxidable - SD. Anatomía y Embriología",importeTotal:1382.91,tipo:"S"},
+  {adjudicatario:"A48409346",razonSocial:"A48409346",contrato:"S-MN/2026/000243",fechaAdj:"",titulo:"Licencia Atlas TI EDU (Proyecto Memoria Democrática)",importeTotal:1978.35,tipo:"S"},
+  {adjudicatario:"A58417346",razonSocial:"A58417346",contrato:"V-MN/2026/000092",fechaAdj:"",titulo:"BTCA SUSCRIP REVISTAS LEGALTECA LA LEY",importeTotal:6288.88,tipo:"V"},
+  {adjudicatario:"A78260429",razonSocial:"A78260429",contrato:"V-MN/2026/000338",fechaAdj:"",titulo:"Trabajo de pintura en despacho de la SD de Farmacia Galénica y TA",importeTotal:786.5,tipo:"V"},
+  {adjudicatario:"A78913993",razonSocial:"A78913993",contrato:"S-MN/2026/000319",fechaAdj:"",titulo:"Estabilizador de corriente Departamento de Óptica",importeTotal:449.45,tipo:"S"},
+  {adjudicatario:"A79102331",razonSocial:"A79102331",contrato:"V-MN/2026/000204",fechaAdj:"",titulo:"El Mundo Premium",importeTotal:379.15,tipo:"V"},
+  {adjudicatario:"A80241789",razonSocial:"A80241789",contrato:"V-MN/2026/000290",fechaAdj:"",titulo:"ELABORACIÓN E IMP. PLAN PREVENCIÓN Y CONT. LEGIONELA DIV. CENTROS UCM",importeTotal:13174.65,tipo:"V"},
+  {adjudicatario:"A82505660",razonSocial:"A82505660",contrato:"V-MN/2026/000268",fechaAdj:"",titulo:"Acceso base de datos mercado residencial",importeTotal:16425.75,tipo:"V"},
+  {adjudicatario:"A83052407",razonSocial:"A83052407",contrato:"V-MN/2026/000039",fechaAdj:"",titulo:"SERVICIOS POSTALES MAS DE 2KG",importeTotal:2057,tipo:"V"},
+  {adjudicatario:"B02605236",razonSocial:"B02605236",contrato:"S-MN/2026/000170",fechaAdj:"",titulo:"BECAS ACADEMICAS UURR",importeTotal:1464.1,tipo:"S"},
+  {adjudicatario:"B04996559",razonSocial:"B04996559",contrato:"S-MN/2026/000304",fechaAdj:"",titulo:"Impresora 3D. Dpto. Fisiología",importeTotal:421.57,tipo:"S"},
+  {adjudicatario:"B06850127",razonSocial:"B06850127",contrato:"S-MN/2026/000202",fechaAdj:"",titulo:"ADQUISICION SISTEMA ESTIMULACION TRANSCRANEAL",importeTotal:23101.32,tipo:"S"},
+  {adjudicatario:"B08924458",razonSocial:"B08924458",contrato:"V-MN/2026/000327",fechaAdj:"",titulo:"Control sanitario colonias de ratones - Plataforma Animalario",importeTotal:19183.34,tipo:"V"},
+  {adjudicatario:"B16253056",razonSocial:"B16253056",contrato:"V-MN/2026/000201",fechaAdj:"",titulo:"Impresión y encuadernación Monografía. PID2022-137051NB-I00 Rosario Cebrián",importeTotal:7064.2,tipo:"V"},
+  {adjudicatario:"B18467993",razonSocial:"B18467993",contrato:"S-MN/2026/000167",fechaAdj:"",titulo:"Adquisición sistema Anti-Intrusión Facultad de Informática",importeTotal:7434.72,tipo:"S"},
+  {adjudicatario:"B19890904",razonSocial:"B19890904",contrato:"S-MN/2026/000285",fechaAdj:"",titulo:"MATERIAL INFORMATICO MARITZA A. LARA",importeTotal:9655.8,tipo:"S"},
+  {adjudicatario:"B22154637",razonSocial:"B22154637",contrato:"S-MN/2026/000248",fechaAdj:"",titulo:"8 UD. KIT DERMOMINE IBOR MEDICA",importeTotal:1548.8,tipo:"S"},
+  {adjudicatario:"B22968234",razonSocial:"B22968234",contrato:"V-MN/2026/000165",fechaAdj:"",titulo:"Licencia anual NVIVO 15",importeTotal:568.7,tipo:"V"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2026/000160",fechaAdj:"",titulo:"CM Gafas Realidad Aumentada D. Salud Pública",importeTotal:716.32,tipo:"S"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2026/000211",fechaAdj:"",titulo:"Impresora multifunción. Depto. Cirugía",importeTotal:853.05,tipo:"S"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2026/000212",fechaAdj:"",titulo:"Escáner para la correpción de exámenes. Depto. Cirugía",importeTotal:5395.39,tipo:"S"},
+  {adjudicatario:"B30856439",razonSocial:"B30856439",contrato:"V-MN/2026/000195",fechaAdj:"",titulo:"ODILO 26-28",importeTotal:48400,tipo:"V"},
+  {adjudicatario:"B38829107",razonSocial:"B38829107",contrato:"V-MN/2026/000220",fechaAdj:"",titulo:"Servicio de ingenieria en preparacion de las revisiones del diseño",importeTotal:18089.5,tipo:"V"},
+  {adjudicatario:"B44680965",razonSocial:"B44680965",contrato:"V-MN/2026/000215",fechaAdj:"",titulo:"MIGRACIÓN Y ACTUALIZACIÓN OJS",importeTotal:4600.89,tipo:"V"},
+  {adjudicatario:"B57330730",razonSocial:"B57330730",contrato:"S-MN/2026/000296",fechaAdj:"",titulo:"CÁMARA FOTOGRÁFICA",importeTotal:1740.37,tipo:"S"},
+  {adjudicatario:"B60675857",razonSocial:"B60675857",contrato:"S-MN/2026/000229",fechaAdj:"",titulo:"Adquisición Polipasto Quiríofano GGAA",importeTotal:4053.5,tipo:"S"},
+  {adjudicatario:"B61994620",razonSocial:"B61994620",contrato:"S-MN/2026/000310",fechaAdj:"",titulo:"32460 ADQUISICIÓN DE POROMETRO PARA MEDIR LA CONDUCTANCIA ESTOMÁTICA",importeTotal:5313.11,tipo:"S"},
+  {adjudicatario:"B62257589",razonSocial:"B62257589",contrato:"V-MN/2026/000210",fechaAdj:"",titulo:"SERVICIO DE PUBLICIDAD MÁSTERES DE LA ESCUELA DE GOBIERNO",importeTotal:4598,tipo:"V"},
+  {adjudicatario:"B64385305",razonSocial:"B64385305",contrato:"V-MN/2026/000288",fechaAdj:"",titulo:"ACCESO EN LINEA A LA BASE DE DATOS DE EDITORIAL GRAO AÑO 2026",importeTotal:1631.76,tipo:"V"},
+  {adjudicatario:"B65499881",razonSocial:"B65499881",contrato:"S-MN/2026/000173",fechaAdj:"",titulo:"Cable con sensor Experto Podología Médico Quirúrgica",importeTotal:272.25,tipo:"S"},
+  {adjudicatario:"B66987876",razonSocial:"B66987876",contrato:"V-MN/2026/000307",fechaAdj:"",titulo:"Selección Proyectos de Transferencia y elaboración Planes de Valorización",importeTotal:47190,tipo:"V"},
+  {adjudicatario:"B70508023",razonSocial:"B70508023",contrato:"S-MN/2026/000281",fechaAdj:"",titulo:"30401 Material fungible para equipo de análisis termogravimétrico (ATG)",importeTotal:15754.2,tipo:"S"},
+  {adjudicatario:"B70662036",razonSocial:"B70662036",contrato:"S-MN/2026/000185",fechaAdj:"",titulo:"CARPAS PLEGABLES 4x4 ESCUELA DE VERANO INFANTIL Y JUVENIL 2026",importeTotal:699.38,tipo:"S"},
+  {adjudicatario:"B73751836",razonSocial:"B73751836",contrato:"S-MN/2026/000200",fechaAdj:"",titulo:"Suministro de equipamiento de protección individual - Escultura",importeTotal:1564.97,tipo:"S"},
+  {adjudicatario:"B73892135",razonSocial:"B73892135",contrato:"V-MN/2026/000262",fechaAdj:"",titulo:"ANÁLISIS VIABILIDAD ECONÓMICA Y FINANCIERA APARCAMIENTO SUBTERRÁNEO",importeTotal:4235,tipo:"V"},
+  {adjudicatario:"B75619353",razonSocial:"B75619353",contrato:"S-MN/2026/000251",fechaAdj:"",titulo:"BECAS ACTOS DE GRADUACION FACULTAD DE EDUCACIÓN 2026",importeTotal:3310.56,tipo:"S"},
+  {adjudicatario:"B78124815",razonSocial:"B78124815",contrato:"V-MN/2026/000246",fechaAdj:"",titulo:"SERVICIO DE RETIMBRADO, REVISIÓN Y RECARGA DE CILINDROS DE EXTINCIÓN AUTOMÁ",importeTotal:13503.6,tipo:"V"},
+  {adjudicatario:"B78523255",razonSocial:"B78523255",contrato:"S-MN/2026/000247",fechaAdj:"",titulo:"SERVICIOS COMUNES. ADQUISICION DE 1 TRITURADOR SANITARIO",importeTotal:822.8,tipo:"S"},
+  {adjudicatario:"B78949799",razonSocial:"B78949799",contrato:"S-MN/2026/000260",fechaAdj:"",titulo:"ADQUISICION MOVIL GESTION RRSS COMPLUEMPRENDE",importeTotal:756.44,tipo:"S"},
+  {adjudicatario:"B80121676",razonSocial:"B80121676",contrato:"V-MN/2026/000292",fechaAdj:"",titulo:"SG limpieza fachada posterior",importeTotal:14345.97,tipo:"V"},
+  {adjudicatario:"B80125172",razonSocial:"B80125172",contrato:"V-MN/2026/000075",fechaAdj:"",titulo:"Servicios funerarios",importeTotal:18148.79,tipo:"V"},
+  {adjudicatario:"B80227630",razonSocial:"B80227630",contrato:"V-MN/2026/000181",fechaAdj:"",titulo:"SERVICIO AUTOCAR SALIDA DE CAMPO CON ESTUDIANTES",importeTotal:874.5,tipo:"V"},
+  {adjudicatario:"B80248420",razonSocial:"B80248420",contrato:"S-MN/2026/000228",fechaAdj:"",titulo:"Carrito airflow station - TP Periodoncia",importeTotal:1418.3,tipo:"S"},
+  {adjudicatario:"B80589435",razonSocial:"B80589435",contrato:"S-MN/2026/000157",fechaAdj:"",titulo:"Suministro kit Elinchrom y kit Nanlite para el laboratorio de fotografía",importeTotal:1512.5,tipo:"S"},
+  {adjudicatario:"B80840465",razonSocial:"B80840465",contrato:"S-MN/2026/000166",fechaAdj:"",titulo:"SUMINISTRO BANDERAS EXTERIORES EDIF. PLURIDISCIPLINAR",importeTotal:130.4,tipo:"S"},
+  {adjudicatario:"B81074619",razonSocial:"B81074619",contrato:"V-MN/2026/000287",fechaAdj:"",titulo:"MONTEJE TARIMA GRADUACION FACULTAD DE EDUCACIÓN",importeTotal:1197.9,tipo:"V"},
+  {adjudicatario:"B81256786",razonSocial:"B81256786",contrato:"S-MN/2026/000155",fechaAdj:"",titulo:"3950T - PRENSADORA HIDRÁULICA DE PILAS",importeTotal:2879.8,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2026/000255",fechaAdj:"",titulo:"CONTRATO MENOR MATERIAL IMPLANTES CLÍNICA CIRUGÍA BUCAL",importeTotal:5148,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2026/000303",fechaAdj:"",titulo:"COMPRA MATERIAL IMPLANTES- CLÍNICA ODONTOLOGÍA RESTAURADORA",importeTotal:5459.96,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2026/000350",fechaAdj:"",titulo:"Implantes y pilares TP Cirugía Bucal e Implantología",importeTotal:4626.19,tipo:"S"},
+  {adjudicatario:"B81620445",razonSocial:"B81620445",contrato:"S-MN/2026/000329",fechaAdj:"",titulo:"Compra 2 centrífugas seminuevas 252T244004",importeTotal:2.42,tipo:"S"},
+  {adjudicatario:"B81620445",razonSocial:"B81620445",contrato:"S-MN/2026/000330",fechaAdj:"",titulo:"Compra dos centrífugas nuevas 252T244004",importeTotal:266.2,tipo:"S"},
+  {adjudicatario:"B81644262",razonSocial:"B81644262",contrato:"V-MN/2026/000238",fechaAdj:"",titulo:"Sustitución torpedo Facultad de Bellas Artes",importeTotal:1164.02,tipo:"V"},
+  {adjudicatario:"B81829558",razonSocial:"B81829558",contrato:"V-MN/2026/000254",fechaAdj:"",titulo:"INSPECCIÓN Y REPARACIÓN DE TECHOS PRACTICABLES DE AULAS 31 Y 32",importeTotal:6050.63,tipo:"V"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2026/000280",fechaAdj:"",titulo:"Adquisición de un Servidor NAS QNAP TS-473A",importeTotal:995,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2026/000297",fechaAdj:"",titulo:"Suministro de impresora OKI láser Color C844dn - Diseño",importeTotal:1391.5,tipo:"S"},
+  {adjudicatario:"B82394248",razonSocial:"B82394248",contrato:"S-MN/2026/000316",fechaAdj:"",titulo:"30399 Sistema de microscopía estereoscópica apocromática",importeTotal:12299.17,tipo:"S"},
+  {adjudicatario:"B82934415",razonSocial:"B82934415",contrato:"S-MN/2026/000184",fechaAdj:"",titulo:"TARJETAS DE VISITA - GERENTE GENERAL",importeTotal:90.5,tipo:"S"},
+  {adjudicatario:"B82934415",razonSocial:"B82934415",contrato:"S-MN/2026/000250",fechaAdj:"",titulo:"SOBRES PICO ALMACÉN CENTRAL",importeTotal:520.05,tipo:"S"},
+  {adjudicatario:"B83566463",razonSocial:"B83566463",contrato:"S-MN/2026/000249",fechaAdj:"",titulo:"Casco con Electrodos Práticas Medicina Legal",importeTotal:3327.5,tipo:"S"},
+  {adjudicatario:"B84433424",razonSocial:"B84433424",contrato:"V-MN/2026/000205",fechaAdj:"",titulo:"Certificado eficiencia energética",importeTotal:1270.5,tipo:"V"},
+  {adjudicatario:"B84552793",razonSocial:"B84552793",contrato:"S-MN/2026/000258",fechaAdj:"",titulo:"Adquisición 500 bandas tela-becas graduación para Facultad de Informática",importeTotal:3267,tipo:"S"},
+  {adjudicatario:"B84552793",razonSocial:"B84552793",contrato:"S-MN/2026/000261",fechaAdj:"",titulo:"Becas graduación escudo UCM, facultad Filología",importeTotal:269.53,tipo:"S"},
+  {adjudicatario:"B85315562",razonSocial:"B85315562",contrato:"S-MN/2026/000315",fechaAdj:"",titulo:"S-MN/2026 ompra de una cámara DFK 33UP1300 33U con conexión USB (material inventariable) junto con 2 objetivos (TPL 2520 y TPL 5028)",importeTotal:941.38,tipo:"S"},
+  {adjudicatario:"B85547719",razonSocial:"B85547719",contrato:"S-MN/2026/000278",fechaAdj:"",titulo:"SUMINISTRO DE 3 CINTAS DE CORRER, 2 BICIS SPINNING, 1 REMO CARDIO GIMNASIO",importeTotal:14701.5,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"S-MN/2026/000208",fechaAdj:"",titulo:"CAMBRIDGE EBS LIBROS jul26-jun29",importeTotal:99137.13,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"V-MN/2026/000274",fechaAdj:"",titulo:"SUSCRIPCION CAMBRIDGE 2026",importeTotal:4703.52,tipo:"V"},
+  {adjudicatario:"B85781284",razonSocial:"B85781284",contrato:"S-MN/2026/000311",fechaAdj:"",titulo:"Cámara Sony RX100 VII | Cámara Compacta Premium",importeTotal:1449.1,tipo:"S"},
+  {adjudicatario:"B85878296",razonSocial:"B85878296",contrato:"V-MN/2026/000347",fechaAdj:"",titulo:"Calibración equipos Servicio Médico",importeTotal:1064.8,tipo:"V"},
+  {adjudicatario:"B86401544",razonSocial:"B86401544",contrato:"S-MN/2026/000328",fechaAdj:"",titulo:"Resina biocompatible con memoria de forma Graphy Tera harz TC-85DAC",importeTotal:2480.5,tipo:"S"},
+  {adjudicatario:"B87082939",razonSocial:"B87082939",contrato:"S-MN/2026/000301",fechaAdj:"",titulo:"10 discos HDD SATA III de 20 TB - PROTEÓMICA",importeTotal:10716.85,tipo:"S"},
+  {adjudicatario:"B87232450",razonSocial:"B87232450",contrato:"S-MN/2026/000354",fechaAdj:"",titulo:"PUESTA EN NORMA DE ESCALERA EXTERIOR",importeTotal:3436.4,tipo:"S"},
+  {adjudicatario:"B87395471",razonSocial:"B87395471",contrato:"V-MN/2026/000320",fechaAdj:"",titulo:"Medición de radón en el IMA",importeTotal:3605.8,tipo:"V"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2026/000186",fechaAdj:"",titulo:"SISTEMA CCTV PROTECCION FACHADA EDIF A Y BIBLIOTECA FILOSOFIA",importeTotal:4424.48,tipo:"S"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2026/000291",fechaAdj:"",titulo:"SG Actualización CCTV Cafetería",importeTotal:3642.64,tipo:"S"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2026/000306",fechaAdj:"",titulo:"Cámaras de seguridad (Facultad de Filología)",importeTotal:5105.53,tipo:"S"},
+  {adjudicatario:"B88552989",razonSocial:"B88552989",contrato:"V-MN/2026/000344",fechaAdj:"",titulo:"Digitalización de libros",importeTotal:2500,tipo:"V"},
+  {adjudicatario:"E81101529",razonSocial:"E81101529",contrato:"S-MN/2026/000298",fechaAdj:"",titulo:"Suministro de andamio de plataforma con trampilla 200x135",importeTotal:2357.32,tipo:"S"},
+  {adjudicatario:"G28433670",razonSocial:"G28433670",contrato:"V-MN/2026/000256",fechaAdj:"",titulo:"Corrección y revision libro Ana María Matute",importeTotal:400,tipo:"V"},
+  {adjudicatario:"Z0000120M",razonSocial:"Z0000120M",contrato:"V-MN/2026/000127",fechaAdj:"",titulo:"WILEY 2026",importeTotal:138710,tipo:"V"},
+  {adjudicatario:"Z0000120M",razonSocial:"Z0000120M",contrato:"V-MN/2026/000312",fechaAdj:"",titulo:"30399 Publicación de artículo científico",importeTotal:5450,tipo:"V"}
+];
+
+const contratos2025Q1 = [
+  {adjudicatario:"03858542Q",razonSocial:"03858542Q",contrato:"V-MN/2025/000072",fechaAdj:"",titulo:'Corrección ortotipográfica libro "Una Visión Periférica..."',importeTotal:600.0,tipo:"V"},
+  {adjudicatario:"04156242G",razonSocial:"04156242G",contrato:"S-MN/2025/000158",fechaAdj:"",titulo:"compra 1800 Lanyards color gris Facultad",importeTotal:1001.88,tipo:"S"},
+  {adjudicatario:"04156242G",razonSocial:"04156242G",contrato:"S-MN/2025/000170",fechaAdj:"",titulo:"compra 1800 Lanyards color gris Investigación",importeTotal:1001.88,tipo:"S"},
+  {adjudicatario:"16050951X",razonSocial:"16050951X",contrato:"S-MN/2025/000116",fechaAdj:"",titulo:"SILLA DE EVACUACIÓN",importeTotal:1149.5,tipo:"S"},
+  {adjudicatario:"50161372M",razonSocial:"50161372M",contrato:"S-MN/2025/000091",fechaAdj:"",titulo:"Tapizado de 6 sillas respaldo de madera - Sala Ortega y Gasset - A-217",importeTotal:580.8,tipo:"S"},
+  {adjudicatario:"51059090X",razonSocial:"51059090X",contrato:"V-MN/2025/000070",fechaAdj:"",titulo:"MUDANZA ARCHIVO ISAAC CÓRDOBA 1355,20",importeTotal:1355.2,tipo:"V"},
+  {adjudicatario:"51061045X",razonSocial:"51061045X",contrato:"V-MN/2025/000086",fechaAdj:"",titulo:"VETERINARIA.E. ARQUEO PALEONT. OBRAS CAL.EDIF.NUTRI.Y RECALCE EDIF.S.ANIMAL",importeTotal:5868.5,tipo:"V"},
+  {adjudicatario:"51384965K",razonSocial:"51384965K",contrato:"V-MN/2025/000087",fechaAdj:"",titulo:"DISEÑO DE PAGINAS WEB DE 3 MASTERES",importeTotal:1815.0,tipo:"V"},
+  {adjudicatario:"80097458G",razonSocial:"80097458G",contrato:"V-MN/2025/000031",fechaAdj:"",titulo:"Contrato Menor videos tecnologias accesibles e inclusivas Catedra Once",importeTotal:4840.0,tipo:"V"},
+  {adjudicatario:"A28010478",razonSocial:"A28010478",contrato:"O-MN/2025/000002",fechaAdj:"",titulo:"INST. PLURIDISCIPLINAR. APERTURA Y CIERRE FACHADA INSTALACIÓN BIOIMAC",importeTotal:18761.72,tipo:"O"},
+  {adjudicatario:"A28013548",razonSocial:"A28013548",contrato:"S-MN/2025/000046",fechaAdj:"",titulo:"Suministro de 2 carretillas Sala de Reproducción",importeTotal:404.12,tipo:"S"},
+  {adjudicatario:"A28315539",razonSocial:"A28315539",contrato:"V-MN/2025/000030",fechaAdj:"",titulo:"REPARACIÓN BOMBA TURBO ESI-QTOF - ESPECTROMETRÍA DE MASAS",importeTotal:13199.89,tipo:"V"},
+  {adjudicatario:"A58417346",razonSocial:"A58417346",contrato:"V-MN/2025/000128",fechaAdj:"",titulo:"ACCESO EN LINEA A LA BASE DE DATOS DE CUANDERNO DE PEDGOGIA DE ARANDADI",importeTotal:2121.6,tipo:"V"},
+  {adjudicatario:"A78154861",razonSocial:"A78154861",contrato:"V-MN/2025/000100",fechaAdj:"",titulo:"ACCESO EN LÍNEA LA EDITORIAL SINTESIS - PUBLICACIONES DE EDUCACION Y PEDAGO",importeTotal:3397.0,tipo:"V"},
+  {adjudicatario:"A79175634",razonSocial:"A79175634",contrato:"V-MN/2025/000023",fechaAdj:"",titulo:"AUTOBUSES MADRID-CORDOBA. CMU SANTA MARÍA DE EUROPA.",importeTotal:5359.2,tipo:"V"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000034",fechaAdj:"",titulo:"Revista histórica CMU Teresa de Jesús",importeTotal:289.19,tipo:"S"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000044",fechaAdj:"",titulo:"Suministro de blocs de propuesta de trabajo",importeTotal:393.25,tipo:"S"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000110",fechaAdj:"",titulo:"IMPRESIÓN CARTELERÍA SEMANA DE FIESTAS CMU DIEGO DE COVARRUBIAS.",importeTotal:580.07,tipo:"S"},
+  {adjudicatario:"A80192727",razonSocial:"A80192727",contrato:"V-MN/2025/000009",fechaAdj:"",titulo:"ACCESO BASE DE DATOS SABI",importeTotal:14520.0,tipo:"V"},
+  {adjudicatario:"A80887201",razonSocial:"A80887201",contrato:"S-MN/2025/000083",fechaAdj:"",titulo:"Maquina copiadora de llaves",importeTotal:242.0,tipo:"S"},
+  {adjudicatario:"A82856667",razonSocial:"A82856667",contrato:"V-MN/2025/000008",fechaAdj:"",titulo:"REVISTA INSOLVENCIAS",importeTotal:260.0,tipo:"V"},
+  {adjudicatario:"A83369512",razonSocial:"A83369512",contrato:"V-MN/2025/000021",fechaAdj:"",titulo:"ORBIS 2025",importeTotal:90285.36,tipo:"V"},
+  {adjudicatario:"A99508053",razonSocial:"A99508053",contrato:"S-MN/2025/000117",fechaAdj:"",titulo:"30823 ADQUISICIÓN MEDIDOR INSTANTANEO DE CLOROFILA EN ESPACIOS ABIERTOS",importeTotal:6179.77,tipo:"S"},
+  {adjudicatario:"B04950564",razonSocial:"B04950564",contrato:"V-MN/2025/000089",fechaAdj:"",titulo:"SERVICIO DE EVALUACIÓN DE 55 NUEVOS GRUPOS DE INVESTIGACIÓN EN LA UCM",importeTotal:14641.0,tipo:"V"},
+  {adjudicatario:"B05493283",razonSocial:"B05493283",contrato:"V-MN/2025/000060",fechaAdj:"",titulo:"Carpa para fiestas CMU Covarrubias",importeTotal:1863.4,tipo:"V"},
+  {adjudicatario:"B06994115",razonSocial:"B06994115",contrato:"S-MN/2025/000082",fechaAdj:"",titulo:"CONTRATO MENOR COMPRA  REPUESTOS SILLONES DENTALES",importeTotal:7770.74,tipo:"S"},
+  {adjudicatario:"B12757431",razonSocial:"B12757431",contrato:"S-MN/2025/000076",fechaAdj:"",titulo:"Suministro de sacos de carbón para talleres Escultura",importeTotal:1007.45,tipo:"S"},
+  {adjudicatario:"B16565749",razonSocial:"B16565749",contrato:"V-MN/2025/000123",fechaAdj:"",titulo:"ACCESO EN LINEA A BASE DE DATOS DIGITALIA",importeTotal:1578.0,tipo:"V"},
+  {adjudicatario:"B16908915",razonSocial:"B16908915",contrato:"V-MN/2025/000166",fechaAdj:"",titulo:"DISEÑO PLATAFORMA PARA APLICACION ONLINE PROYECTO PROTEACHER",importeTotal:5809.1,tipo:"V"},
+  {adjudicatario:"B17565623",razonSocial:"B17565623",contrato:"V-MN/2025/000138",fechaAdj:"",titulo:"BDD VLEX",importeTotal:13660.9,tipo:"V"},
+  {adjudicatario:"B19635275",razonSocial:"B19635275",contrato:"S-MN/2025/000157",fechaAdj:"",titulo:"compra electromiógrafo MDurance Solutions 2.600€",importeTotal:2600.0,tipo:"S"},
+  {adjudicatario:"B22154637",razonSocial:"B22154637",contrato:"S-MN/2025/000081",fechaAdj:"",titulo:"11 UD. KIT DERMOMINE IBOR MEDICA",importeTotal:1331.0,tipo:"S"},
+  {adjudicatario:"B23707631",razonSocial:"B23707631",contrato:"V-MN/2025/000141",fechaAdj:"",titulo:"Impresión digital de publicación taller Decanato, Facultad de Bellas Artes",importeTotal:543.9,tipo:"V"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2025/000165",fechaAdj:"",titulo:"ADQUISICIÓN DE TABLETS TCL PROYECTO I+D",importeTotal:844.58,tipo:"S"},
+  {adjudicatario:"B36807535",razonSocial:"B36807535",contrato:"V-MN/2025/000107",fechaAdj:"",titulo:"Licencias de uso del Simulador MMT 85",importeTotal:4954.95,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"B46091179",contrato:"V-MN/2025/000004",fechaAdj:"",titulo:"SUSCRIPCIÓN REVISTA TRIBUTOS LOCALES",importeTotal:400.0,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"B46091179",contrato:"V-MN/2025/000143",fechaAdj:"",titulo:"SUSC NUBE LECTURA TIRANT",importeTotal:9360.0,tipo:"V"},
+  {adjudicatario:"B48963698",razonSocial:"B48963698",contrato:"S-MN/2025/000173",fechaAdj:"",titulo:"MOLINO SHINI SG-1635N (DECO)",importeTotal:2938.49,tipo:"S"},
+  {adjudicatario:"B50691542",razonSocial:"B50691542",contrato:"S-MN/2025/000048",fechaAdj:"",titulo:"Diccionario Heráldica x2",importeTotal:397.8,tipo:"S"},
+  {adjudicatario:"B60640190",razonSocial:"B60640190",contrato:"S-MN/2025/000139",fechaAdj:"",titulo:"Adquisición de 8 perros de raza beagle",importeTotal:16988.4,tipo:"S"},
+  {adjudicatario:"B64385305",razonSocial:"B64385305",contrato:"V-MN/2025/000036",fechaAdj:"",titulo:"ACCESO EN LINEA A LA BASE DE DATOS DE EDITORIAL GRAO AÑO 2025",importeTotal:3062.8,tipo:"V"},
+  {adjudicatario:"B64385305",razonSocial:"B64385305",contrato:"V-MN/2025/000133",fechaAdj:"",titulo:"E-PREMIUN GRAÓ LIBROS 2025",importeTotal:1473.68,tipo:"V"},
+  {adjudicatario:"B65499881",razonSocial:"B65499881",contrato:"S-MN/2025/000069",fechaAdj:"",titulo:"compra sensor de contacto para el pie 261,36 título propio",importeTotal:261.36,tipo:"S"},
+  {adjudicatario:"B67077198",razonSocial:"B67077198",contrato:"S-MN/2025/000125",fechaAdj:"",titulo:"CM Bloques de resina - Cl. Od. Restauradora",importeTotal:1611.42,tipo:"S"},
+  {adjudicatario:"B67078014",razonSocial:"B67078014",contrato:"V-MN/2025/000006",fechaAdj:"",titulo:"TED 21-30376 _Servicio de secuenciación de muestras biológicas",importeTotal:27855.17,tipo:"V"},
+  {adjudicatario:"B78124815",razonSocial:"B78124815",contrato:"V-MN/2025/000017",fechaAdj:"",titulo:"INSTALACION ELEMENTOS PROTECCION DE INCENDIOS AULA MAGNA",importeTotal:4322.48,tipo:"V"},
+  {adjudicatario:"B78124815",razonSocial:"B78124815",contrato:"V-MN/2025/000114",fechaAdj:"",titulo:"ELIMINACIÓN BIEs FACULTAD DE EDUCACIÓN-CFP",importeTotal:1131.35,tipo:"V"},
+  {adjudicatario:"B78628344",razonSocial:"B78628344",contrato:"S-MN/2025/000052",fechaAdj:"",titulo:"Teléfono inalámbrico y estación base - Biblioteca Facultad",importeTotal:216.41,tipo:"S"},
+  {adjudicatario:"B80589435",razonSocial:"B80589435",contrato:"S-MN/2025/000131",fechaAdj:"",titulo:"Adquisición material de fotografia y audiovisuales - Diseño",importeTotal:1179.1,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000032",fechaAdj:"",titulo:"Suministro de impresora OKI Láser Color C844dnw",importeTotal:1663.75,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2025/000109",fechaAdj:"",titulo:"GALENICA. CONTRATO MENOR 1 TELEFONO INALAMBRICO",importeTotal:121.79,tipo:"S"},
+  {adjudicatario:"B82824194",razonSocial:"B82824194",contrato:"V-MN/2025/000047",fechaAdj:"",titulo:"Acceso a base de datos diario ABC 2025",importeTotal:413.75,tipo:"V"},
+  {adjudicatario:"B82934415",razonSocial:"B82934415",contrato:"S-MN/2025/000049",fechaAdj:"",titulo:"TARJETAS VISITA ISABEL GARCIA FERNANDEZ",importeTotal:66.09,tipo:"S"},
+  {adjudicatario:"B84552793",razonSocial:"B84552793",contrato:"S-MN/2025/000079",fechaAdj:"",titulo:"Becas escudo UCM",importeTotal:716.93,tipo:"S"},
+  {adjudicatario:"B85020568",razonSocial:"B85020568",contrato:"S-MN/2025/000039",fechaAdj:"",titulo:"Alquiler mobiliario (sillas, mesas, taburentes) para Foro Empleo 4/5 feb.",importeTotal:3603.99,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"V-MN/2025/000078",fechaAdj:"",titulo:"SUSCRIPCION BASE DATOS APA PSYCTHERAPY",importeTotal:9867.55,tipo:"V"},
+  {adjudicatario:"B87628533",razonSocial:"B87628533",contrato:"V-MN/2025/000145",fechaAdj:"",titulo:"ASIST. TÉCNICA ADECUACIÓN A LICENCIA DE PROY. DE REFORMA PARCIAL MULTIUSOS",importeTotal:12100.0,tipo:"V"},
+  {adjudicatario:"B87913125",razonSocial:"B87913125",contrato:"S-MN/2025/000077",fechaAdj:"",titulo:"PLACAS METACRILATO HOMENAJEADOS",importeTotal:1830.61,tipo:"S"},
+  {adjudicatario:"B88552989",razonSocial:"B88552989",contrato:"V-MN/2025/000144",fechaAdj:"",titulo:"Trabajos edición (composición, corrección pruebas y diseño cubierta) libro",importeTotal:2200.0,tipo:"V"},
+  {adjudicatario:"B99492134",razonSocial:"B99492134",contrato:"S-MN/2025/000040",fechaAdj:"",titulo:"Adqusicion Contenedor SD Anatomia",importeTotal:661.95,tipo:"S"},
+  {adjudicatario:"G26454157",razonSocial:"G26454157",contrato:"V-MN/2025/000163",fechaAdj:"",titulo:"Suscripción y mantenimiento base de datos ENFISPO biblioteca 2025",importeTotal:2541.0,tipo:"V"},
+  {adjudicatario:"G28474898",razonSocial:"G28474898",contrato:"V-MN/2025/000105",fechaAdj:"",titulo:"PROY.YOUTH Alojamiento Madrid 30 personas/4 noches del 10 al 14 de marzo'25",importeTotal:7920.0,tipo:"V"},
+  {adjudicatario:"G45231933",razonSocial:"G45231933",contrato:"S-MN/2025/000005",fechaAdj:"",titulo:"Suministro de 9 vacasa frisonas sanas y mansas",importeTotal:15840.0,tipo:"S"},
+  {adjudicatario:"G79544136",razonSocial:"G79544136",contrato:"V-MN/2025/000025",fechaAdj:"",titulo:'JORNADAS "MIRADAS ECOFEMINISTAS SOBRE EL ANIMALISMO"',importeTotal:4703.87,tipo:"V"},
+  {adjudicatario:"G82999871",razonSocial:"G82999871",contrato:"V-MN/2025/000053",fechaAdj:"",titulo:"SCOPUS 25-26",importeTotal:123098.76,tipo:"V"},
+  {adjudicatario:"G82999871",razonSocial:"G82999871",contrato:"V-MN/2025/000054",fechaAdj:"",titulo:"WOS 25-26",importeTotal:183985.27,tipo:"V"},
+  {adjudicatario:"G87355137",razonSocial:"G87355137",contrato:"V-MN/2025/000150",fechaAdj:"",titulo:"FILMACION PROYECTO PR/1923 14.CA",importeTotal:17968.5,tipo:"V"},
+  {adjudicatario:"W0281641A",razonSocial:"W0281641A",contrato:"S-MN/2025/000073",fechaAdj:"",titulo:"CM Piernas canalizacion intraosea HIL Salud P",importeTotal:978.89,tipo:"S"},
+  {adjudicatario:"Z0000099F",razonSocial:"Z0000099F",contrato:"V-MN/2025/000019",fechaAdj:"",titulo:"AMS CONTEMPORARY MATHEMATICS",importeTotal:2756.0,tipo:"V"},
+  {adjudicatario:"Z0000099F",razonSocial:"Z0000099F",contrato:"V-MN/2025/000020",fechaAdj:"",titulo:"MEMOIRS OF THE AMS",importeTotal:1352.0,tipo:"V"},
+  {adjudicatario:"GB342176471",razonSocial:"GB342176471",contrato:"V-MN/2025/000029",fechaAdj:"",titulo:"RSC AT 2025",importeTotal:55106.92,tipo:"V"}
+];
+
+const contratos2025Q2 = [
+  {adjudicatario:"06557784R",razonSocial:"06557784R",contrato:"V-MN/2025/000311",fechaAdj:"",titulo:"Bar Polivalente- Alojamiento yacimiento ULACA 2025",importeTotal:13431.0,tipo:"V"},
+  {adjudicatario:"07977034J",razonSocial:"07977034J",contrato:"V-MN/2025/000241",fechaAdj:"",titulo:"MAQUETACIÓN TEXTO PROYECTO INNOVA DOCENCIA",importeTotal:131.77,tipo:"V"},
+  {adjudicatario:"11070421S",razonSocial:"11070421S",contrato:"V-MN/2025/000289",fechaAdj:"",titulo:"PLAN SENSIBILIZACIÓN SOBRE IGUALDAD DE GÉNERO EN EL ÁMBITO UNIVERSITARIO",importeTotal:4840.0,tipo:"V"},
+  {adjudicatario:"2000000012",razonSocial:"2000000012",contrato:"V-MN/2025/000159",fechaAdj:"",titulo:"Acceso a la plataforma Clinical Key Biblioteca 2025",importeTotal:15600.0,tipo:"V"},
+  {adjudicatario:"2000000316",razonSocial:"2000000316",contrato:"V-MN/2025/000260",fechaAdj:"",titulo:"4004T - CM Publicación en Open Access",importeTotal:19287.4,tipo:"V"},
+  {adjudicatario:"2000001333",razonSocial:"2000001333",contrato:"V-MN/2025/000111",fechaAdj:"",titulo:"Acceso a la colección Oxford Handbook Online 2025",importeTotal:5510.7,tipo:"V"},
+  {adjudicatario:"2000001892",razonSocial:"2000001892",contrato:"S-MN/2025/000293",fechaAdj:"",titulo:"ESPECTRÓMETRO G2001A1",importeTotal:1739.98,tipo:"S"},
+  {adjudicatario:"2000003034",razonSocial:"2000003034",contrato:"S-MN/2025/000284",fechaAdj:"",titulo:"Sistema automatizado preparación de muestras - Proteómica",importeTotal:17000.0,tipo:"S"},
+  {adjudicatario:"2000003596",razonSocial:"2000003596",contrato:"V-MN/2025/000340",fechaAdj:"",titulo:"29839 ATAC Seq 19 muestras",importeTotal:12881.45,tipo:"V"},
+  {adjudicatario:"2000003663",razonSocial:"2000003663",contrato:"V-MN/2025/000273",fechaAdj:"",titulo:"SERVICIO DE PUBLICIDAD PARA CAPTACIÓN DE ALUMNOS EN MÉXICO",importeTotal:3900.0,tipo:"V"},
+  {adjudicatario:"2000003901",razonSocial:"2000003901",contrato:"S-MN/2025/000204",fechaAdj:"",titulo:"Cortadora de membranas ED64002 - EMFTEL",importeTotal:926.38,tipo:"S"},
+  {adjudicatario:"2000003909",razonSocial:"2000003909",contrato:"S-MN/2025/000247",fechaAdj:"",titulo:"Investigación Carmen Martínez Mora OLINK",importeTotal:10348.45,tipo:"S"},
+  {adjudicatario:"2000003989",razonSocial:"2000003989",contrato:"S-MN/2025/000325",fechaAdj:"",titulo:"READY SET GO-NEON EYE TRACKING BUNDLE",importeTotal:5255.28,tipo:"S"},
+  {adjudicatario:"2000004010",razonSocial:"2000004010",contrato:"S-MN/2025/000320",fechaAdj:"",titulo:"Software de análisis single-cell / Genómica",importeTotal:1400.0,tipo:"S"},
+  {adjudicatario:"50092218N",razonSocial:"50092218N",contrato:"V-MN/2025/000103",fechaAdj:"",titulo:'Diseño expositivo, gráfico y de montaje de la exposición "Pensar bonito"',importeTotal:7604.85,tipo:"V"},
+  {adjudicatario:"50161372M",razonSocial:"50161372M",contrato:"S-MN/2025/000250",fechaAdj:"",titulo:"Suministro de manteles (Facultad de Filología)",importeTotal:459.8,tipo:"S"},
+  {adjudicatario:"51059090X",razonSocial:"51059090X",contrato:"V-MN/2025/000245",fechaAdj:"",titulo:"MUDANZA MOBILIARIO INTERIOR DENTRO DE LA FACULTAD",importeTotal:2117.5,tipo:"V"},
+  {adjudicatario:"52365715M",razonSocial:"52365715M",contrato:"S-MN/2025/000339",fechaAdj:"",titulo:"Retrato al óleo de la antigua Decana de la Facultad de Bellas Artes",importeTotal:4999.5,tipo:"S"},
+  {adjudicatario:"A08244568",razonSocial:"A08244568",contrato:"S-MN/2025/000176",fechaAdj:"",titulo:"Microbalanza, instalación y calibración_ESPECTOMETRÍA DE MASAS",importeTotal:44568.7,tipo:"S"},
+  {adjudicatario:"A08677841",razonSocial:"A08677841",contrato:"S-MN/2025/000321",fechaAdj:"",titulo:"Adquisición de 100 cubitos de cuarzo - Paleomagnetismo",importeTotal:3025.0,tipo:"S"},
+  {adjudicatario:"A28206712",razonSocial:"A28206712",contrato:"S-MN/2025/000298",fechaAdj:"",titulo:"Compra Ecógrafo PPAA HCVC",importeTotal:99.99,tipo:"S"},
+  {adjudicatario:"A28346245",razonSocial:"A28346245",contrato:"S-MN/2025/000239",fechaAdj:"",titulo:"CONTRATO MENOR TERMO ELÉCTRICO 50L PARA CAFETERÍA",importeTotal:115.11,tipo:"S"},
+  {adjudicatario:"A28379816",razonSocial:"A28379816",contrato:"V-MN/2025/000208",fechaAdj:"",titulo:"SERVICIO AUTOCAR SALIDA VISITA PRACTICA",importeTotal:529.56,tipo:"V"},
+  {adjudicatario:"A28412203",razonSocial:"A28412203",contrato:"V-MN/2025/000235",fechaAdj:"",titulo:"Repar. torres refrigeración -SG",importeTotal:11676.5,tipo:"V"},
+  {adjudicatario:"A28838704",razonSocial:"A28838704",contrato:"S-MN/2025/000354",fechaAdj:"",titulo:"Adquisicón climatizador portatil sin tubo",importeTotal:239.58,tipo:"S"},
+  {adjudicatario:"A30080469",razonSocial:"A30080469",contrato:"V-MN/2025/000028",fechaAdj:"",titulo:"AUDITORIA PROYECTO PID2019-106968RB",importeTotal:363.0,tipo:"V"},
+  {adjudicatario:"A63319008",razonSocial:"A63319008",contrato:"S-MN/2025/000287",fechaAdj:"",titulo:"PLEC2022_ 30327 - Adquisición Apple Vision Pro",importeTotal:4509.92,tipo:"S"},
+  {adjudicatario:"A78021359",razonSocial:"A78021359",contrato:"S-MN/2025/000177",fechaAdj:"",titulo:"COMPRESOR_UNIDADES SÓTANO AULARIO QUÍMICAS",importeTotal:60461.28,tipo:"S"},
+  {adjudicatario:"A78111549",razonSocial:"A78111549",contrato:"V-MN/2025/000212",fechaAdj:"",titulo:"DESMONATAJE CORTINAY COLOCACION MOTOR GIMNASIO FACULTAD DE EDUCACIÓN",importeTotal:3932.5,tipo:"V"},
+  {adjudicatario:"A78159738",razonSocial:"A78159738",contrato:"V-MN/2025/000183",fechaAdj:"",titulo:"ADQUISIÓN PLASTIFICADORA PARA LA ERL",importeTotal:150.73,tipo:"V"},
+  {adjudicatario:"A78875499",razonSocial:"A78875499",contrato:"S-MN/2025/000248",fechaAdj:"",titulo:"Termo Cafetería Facultad de Medicina",importeTotal:462.32,tipo:"S"},
+  {adjudicatario:"A78913993",razonSocial:"A78913993",contrato:"S-MN/2025/000305",fechaAdj:"",titulo:"30323 - Adquisición de dos fuentes de alimentación DC",importeTotal:701.75,tipo:"S"},
+  {adjudicatario:"A79102331",razonSocial:"A79102331",contrato:"V-MN/2025/000188",fechaAdj:"",titulo:"SUCRIPCION BD EL MUNDO PREMIUM",importeTotal:379.15,tipo:"V"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000274",fechaAdj:"",titulo:"MEMORIA GRÁFICA CMU SANTA MARÍA DE EUROPA.",importeTotal:1008.9,tipo:"S"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000288",fechaAdj:"",titulo:"REVISTA ELIO 2025. CMU NEBRIJA.",importeTotal:175.45,tipo:"S"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000291",fechaAdj:"",titulo:"MURALES. CMU EUROPA.",importeTotal:289.19,tipo:"S"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000317",fechaAdj:"",titulo:"BLOCK DE NOTAS COLEGIOS MAYORES UCM",importeTotal:425.92,tipo:"S"},
+  {adjudicatario:"A81987489",razonSocial:"A81987489",contrato:"V-MN/2025/000322",fechaAdj:"",titulo:'COEDICION MONOGRAFIA "JESUS BARROS DE LIS. UNA BIOGRAFIA A CONTRACORRIENTE"',importeTotal:6000.0,tipo:"V"},
+  {adjudicatario:"B06993539",razonSocial:"B06993539",contrato:"V-MN/2025/000309",fechaAdj:"",titulo:"TRABAJOS TECNICOS TAREAS DE EMISION Y GRABACION VIDEOS CORPORATIVOS",importeTotal:5868.5,tipo:"V"},
+  {adjudicatario:"B08924458",razonSocial:"B08924458",contrato:"S-MN/2025/000302",fechaAdj:"",titulo:"Controles sanitarios de las colonias de ratones - Plataforma Animalario",importeTotal:17874.6,tipo:"S"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2025/000152",fechaAdj:"",titulo:"Suministro de carta de color calibrite para photo",importeTotal:143.99,tipo:"S"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2025/000186",fechaAdj:"",titulo:"LICENCIA SOFTWARE VMIX HD FACULTAD EDUCACIÓN",importeTotal:461.01,tipo:"S"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2025/000326",fechaAdj:"",titulo:"ADQUISICIÓN FOCO PARA SET FOTOGRÁFICO PROYECTO INNOVA DOCENCIA",importeTotal:157.97,tipo:"S"},
+  {adjudicatario:"B46091179",razonSocial:"B46091179",contrato:"V-MN/2025/000129",fechaAdj:"",titulo:"BdD bbtca virtual TIRANT",importeTotal:15746.64,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"B46091179",contrato:"V-MN/2025/000187",fechaAdj:"",titulo:"SUSC BD TIRANT PRIME",importeTotal:6140.75,tipo:"V"},
+  {adjudicatario:"B46091179",razonSocial:"B46091179",contrato:"V-MN/2025/000223",fechaAdj:"",titulo:'Publicación libro "Diálogos de la lengua".',importeTotal:1500.0,tipo:"V"},
+  {adjudicatario:"B46998100",razonSocial:"B46998100",contrato:"S-MN/2025/000261",fechaAdj:"",titulo:"HOJAS EXAMEN",importeTotal:314.6,tipo:"S"},
+  {adjudicatario:"B56730674",razonSocial:"B56730674",contrato:"V-MN/2025/000332",fechaAdj:"",titulo:"Trabajo de adaptación furgoneta para SANDACH",importeTotal:6594.5,tipo:"V"},
+  {adjudicatario:"B60236817",razonSocial:"B60236817",contrato:"S-MN/2025/000160",fechaAdj:"",titulo:"ADQUISICIÓN PANEL DE CONTROL PARA EQUIPO TRICASTER 410",importeTotal:3139.95,tipo:"S"},
+  {adjudicatario:"B61355533",razonSocial:"B61355533",contrato:"S-MN/2025/000229",fechaAdj:"",titulo:"3751T _ ADQUISICIÓN DE MINI ESPECTRÓMETROS",importeTotal:1109.33,tipo:"S"},
+  {adjudicatario:"B61963229",razonSocial:"B61963229",contrato:"V-MN/2025/000205",fechaAdj:"",titulo:"DIGITALIZACION 2025",importeTotal:12741.3,tipo:"V"},
+  {adjudicatario:"B66714718",razonSocial:"B66714718",contrato:"S-MN/2025/000286",fechaAdj:"",titulo:"Licencia ANSYS- LICA",importeTotal:5215.1,tipo:"S"},
+  {adjudicatario:"B67855940",razonSocial:"B67855940",contrato:"V-MN/2025/000232",fechaAdj:"",titulo:"Analisis medidas adaptación al cambio climático",importeTotal:39905.8,tipo:"V"},
+  {adjudicatario:"B75228494",razonSocial:"B75228494",contrato:"S-MN/2025/000269",fechaAdj:"",titulo:"2 SOFTWARE DICOPT HOME",importeTotal:430.0,tipo:"S"},
+  {adjudicatario:"B78949799",razonSocial:"B78949799",contrato:"S-MN/2025/000257",fechaAdj:"",titulo:"Sistema de grabación Psiquiatría H. 12 Octub. Medicina L.",importeTotal:2159.19,tipo:"S"},
+  {adjudicatario:"B78983517",razonSocial:"B78983517",contrato:"S-MN/2025/000182",fechaAdj:"",titulo:"Becas académicas (U. Reunidas)",importeTotal:1208.79,tipo:"S"},
+  {adjudicatario:"B80121676",razonSocial:"B80121676",contrato:"V-MN/2025/000345",fechaAdj:"",titulo:"Alquiler andamio trabajos en altura patio CM Teresa de Jesús",importeTotal:4626.9,tipo:"V"},
+  {adjudicatario:"B80130172",razonSocial:"B80130172",contrato:"S-MN/2025/000191",fechaAdj:"",titulo:"3 aspiradores de uña y 3 escaleras de tres peldaños 242T244004-INVENTARIABL",importeTotal:378.79,tipo:"S"},
+  {adjudicatario:"B80589435",razonSocial:"B80589435",contrato:"S-MN/2025/000200",fechaAdj:"",titulo:"Objetivo de cámara reflex - Jorge García Cardiel",importeTotal:1050.0,tipo:"S"},
+  {adjudicatario:"B80736648",razonSocial:"B80736648",contrato:"S-MN/2025/000318",fechaAdj:"",titulo:"MICROONDAS 2 UDS",importeTotal:262.57,tipo:"S"},
+  {adjudicatario:"B81074619",razonSocial:"B81074619",contrato:"V-MN/2025/000195",fechaAdj:"",titulo:"MONTEJE TARIMA GRADUACION FACULTAD DE EDUCACIÓN",importeTotal:1197.9,tipo:"V"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2025/000181",fechaAdj:"",titulo:"COMPRA MATERIAL IMPLANTES ZIMVIE-CLIN.RESTAURADORA",importeTotal:5317.4,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2025/000319",fechaAdj:"",titulo:"FUNGIBLE ODONTOLÓGICO TP  RESTAURADORA (PRIMERO)",importeTotal:5636.59,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000267",fechaAdj:"",titulo:"Contrato menor adquisicion Iphone16 CÁTEDRA ONCE",importeTotal:959.0,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000268",fechaAdj:"",titulo:"Compra objetivo Cembranos Innova 30% restante",importeTotal:337.59,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000347",fechaAdj:"",titulo:"SUMINISTRO TONER IUCA JUN25",importeTotal:834.9,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2025/000349",fechaAdj:"",titulo:"adquisición frigorífico zona Decanato 306,55€",importeTotal:306.55,tipo:"S"},
+  {adjudicatario:"B82633728",razonSocial:"B82633728",contrato:"S-MN/2025/000282",fechaAdj:"",titulo:"CONTRATO MENOR ADQUISICIÓN 25.000 HOJAS PAPEL DE EXAMEN",importeTotal:653.4,tipo:"S"},
+  {adjudicatario:"B82934415",razonSocial:"B82934415",contrato:"S-MN/2025/000202",fechaAdj:"",titulo:"CARPETAS CARTÓN DILIGENCIAS PREVIAS INSPECCIÓN SERVICIOS",importeTotal:229.9,tipo:"S"},
+  {adjudicatario:"B82934415",razonSocial:"B82934415",contrato:"S-MN/2025/000244",fechaAdj:"",titulo:"TARJETAS DIRECTOR ESCUELA AFRICANA COMPL. Y VICERRECTORA RR INTERNACIONALES",importeTotal:124.02,tipo:"S"},
+  {adjudicatario:"B82934415",razonSocial:"B82934415",contrato:"S-MN/2025/000324",fechaAdj:"",titulo:"TARJETAS VISITA NATALIA ABUÍN VR COMUNICACIÓN",importeTotal:45.37,tipo:"S"},
+  {adjudicatario:"B83068726",razonSocial:"B83068726",contrato:"S-MN/2025/000327",fechaAdj:"",titulo:"IMPRESION PANELES PARA EXPOSICIÓN PROYECTO PR-UCM",importeTotal:413.7,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000301",fechaAdj:"",titulo:"Contrato menor adquisición de equipos de sonido polivalentes",importeTotal:3634.84,tipo:"S"},
+  {adjudicatario:"B83566463",razonSocial:"B83566463",contrato:"S-MN/2025/000251",fechaAdj:"",titulo:"Paquete Electrolitos compatibles Casco Quik-Cap Medicina Legal",importeTotal:988.57,tipo:"S"},
+  {adjudicatario:"B83566463",razonSocial:"B83566463",contrato:"S-MN/2025/000303",fechaAdj:"",titulo:"Kit reparación electrodos cascos Quik Cap Medicina Legal",importeTotal:118.58,tipo:"S"},
+  {adjudicatario:"B84070689",razonSocial:"B84070689",contrato:"S-MN/2025/000218",fechaAdj:"",titulo:"Sistema portátil EMG. IP Eva De Lago",importeTotal:19965.0,tipo:"S"},
+  {adjudicatario:"B84373125",razonSocial:"B84373125",contrato:"S-MN/2025/000198",fechaAdj:"",titulo:"CM SIDILABA - RAYC MAILYN PÉREZ",importeTotal:6667.1,tipo:"S"},
+  {adjudicatario:"B84385871",razonSocial:"B84385871",contrato:"V-MN/2025/000206",fechaAdj:"",titulo:"Mantenimiento sistema gestión basado en normas ISO",importeTotal:4598.0,tipo:"V"},
+  {adjudicatario:"B84461540",razonSocial:"B84461540",contrato:"S-MN/2025/000258",fechaAdj:"",titulo:"QUIMICA CC.FF CONTRATO MENOR SISTEMA CONTROL ACCESO DEPARTAMENTO",importeTotal:609.84,tipo:"S"},
+  {adjudicatario:"B84552793",razonSocial:"B84552793",contrato:"S-MN/2025/000209",fechaAdj:"",titulo:"BANDAS PARA EL ACTO DE GRADUACIÓN",importeTotal:3121.8,tipo:"S"},
+  {adjudicatario:"B84724632",razonSocial:"B84724632",contrato:"S-MN/2025/000262",fechaAdj:"",titulo:"OBJETIVO DE MICROSCOPIO INSTITUTO DE NEUROQUÍMICA",importeTotal:4858.15,tipo:"S"},
+  {adjudicatario:"B84724632",razonSocial:"B84724632",contrato:"S-MN/2025/000296",fechaAdj:"",titulo:"CM-Objetivo para Microscopio- INV_RA4267G",importeTotal:4150.3,tipo:"S"},
+  {adjudicatario:"B84870773",razonSocial:"B84870773",contrato:"V-MN/2025/000190",fechaAdj:"",titulo:"ORGANIZACIÓN CAMPEONATO UNIVERSITARIO DE TIRO CON ARCO",importeTotal:11694.65,tipo:"V"},
+  {adjudicatario:"B85500791",razonSocial:"B85500791",contrato:"V-MN/2025/000193",fechaAdj:"",titulo:"ADAPTACION DE INTERRUPTORES EN 3 PLANTAS",importeTotal:4900.5,tipo:"V"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"S-MN/2025/000148",fechaAdj:"",titulo:"SUSCRIPCIÓN ACC EN LÍNEA EUREKA-PANAMERICANA",importeTotal:8320.0,tipo:"S"},
+  {adjudicatario:"B85964815",razonSocial:"B85964815",contrato:"V-MN/2025/000265",fechaAdj:"",titulo:"Publicidad media página revista Desperta Ferro",importeTotal:235.95,tipo:"V"},
+  {adjudicatario:"B86054673",razonSocial:"B86054673",contrato:"S-MN/2025/000271",fechaAdj:"",titulo:"REPLICAS PIEZAS CULTURA AMERINDAS",importeTotal:490.8,tipo:"S"},
+  {adjudicatario:"B86246691",razonSocial:"B86246691",contrato:"V-MN/2025/000237",fechaAdj:"",titulo:"Servicio de retirada residuos químicos",importeTotal:17213.79,tipo:"V"},
+  {adjudicatario:"B86423621",razonSocial:"B86423621",contrato:"S-MN/2025/000175",fechaAdj:"",titulo:"adquisición del equipo ANALIZADOR PORTÁTIL LIBS Z903 ARGON",importeTotal:60487.0,tipo:"S"},
+  {adjudicatario:"B87068961",razonSocial:"B87068961",contrato:"V-MN/2025/000238",fechaAdj:"",titulo:"Servicio de retirada residuos biosanitarios",importeTotal:7700.0,tipo:"V"},
+  {adjudicatario:"B87102372",razonSocial:"B87102372",contrato:"S-MN/2025/000256",fechaAdj:"",titulo:"Desarrollo-fabricación Georradar - Arqueometría",importeTotal:15125.0,tipo:"S"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2025/000335",fechaAdj:"",titulo:"Instalación de un sistema de cámaras de seguridad ed. anexo BBAA",importeTotal:5096.82,tipo:"S"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2025/000343",fechaAdj:"",titulo:"INSTALACIÓN CCTV",importeTotal:6460.31,tipo:"S"},
+  {adjudicatario:"B88199153",razonSocial:"B88199153",contrato:"S-MN/2025/000252",fechaAdj:"",titulo:"Digestor de microondas para muestras a analizar por ICP-MS",importeTotal:47037.54,tipo:"S"},
+  {adjudicatario:"B88309422",razonSocial:"B88309422",contrato:"V-MN/2025/000304",fechaAdj:"",titulo:"Impresion libro (INNOVA Nicolas Asensio)",importeTotal:221.45,tipo:"V"},
+  {adjudicatario:"B88588629",razonSocial:"B88588629",contrato:"V-MN/2025/000308",fechaAdj:"",titulo:"SERVICIO DE CAMPAÑA DE MARKÉTING DIGITAL-MFP EQUIPOS DE TRABAJO Y LIDERAZGO",importeTotal:4999.72,tipo:"V"},
+  {adjudicatario:"B90159476",razonSocial:"B90159476",contrato:"S-MN/2025/000351",fechaAdj:"",titulo:"Carrito Electrificado Láser - Clínica Cirugía",importeTotal:296.45,tipo:"S"},
+  {adjudicatario:"B93069425",razonSocial:"B93069425",contrato:"S-MN/2025/000255",fechaAdj:"",titulo:"CM_IMPLANTES ALPHABIO_CLÍNICA IPA",importeTotal:4413.54,tipo:"S"},
+  {adjudicatario:"B93696888",razonSocial:"B93696888",contrato:"V-MN/2025/000315",fechaAdj:"",titulo:"SERVICIO DE PUBLICIDAD EN REDES",importeTotal:4900.0,tipo:"V"},
+  {adjudicatario:"B95883518",razonSocial:"B95883518",contrato:"V-MN/2025/000272",fechaAdj:"",titulo:"Publicación El escándalo de Grecia",importeTotal:750.0,tipo:"V"},
+  {adjudicatario:"E81101529",razonSocial:"E81101529",contrato:"S-MN/2025/000171",fechaAdj:"",titulo:"Suministro material ferretería, herramienta de mano y pequeña maquinaria",importeTotal:3188.77,tipo:"S"},
+  {adjudicatario:"G18889444",razonSocial:"G18889444",contrato:"V-MN/2025/000276",fechaAdj:"",titulo:"PDC2022_30324 Servicios de ensayos especializados y de perfil físicoquímico",importeTotal:6025.8,tipo:"V"},
+  {adjudicatario:"G80065279",razonSocial:"G80065279",contrato:"V-MN/2025/000323",fechaAdj:"",titulo:"Análisis muestras lagartijas - 31552 Rafael Barrientos",importeTotal:5989.5,tipo:"V"},
+  {adjudicatario:"G87868493",razonSocial:"G87868493",contrato:"V-MN/2025/000329",fechaAdj:"",titulo:"PLEC 30327 - ESTUDIO, EVALUACIÓN Y ADAPTACIÓN DE LAS GAFAS RETIPLUS",importeTotal:5384.5,tipo:"V"},
+  {adjudicatario:"R3100007H",razonSocial:"R3100007H",contrato:"V-MN/2025/000263",fechaAdj:"",titulo:"Inserción de anuncios en la revista Reseña Bíblica",importeTotal:393.25,tipo:"V"},
+  {adjudicatario:"W0281641A",razonSocial:"W0281641A",contrato:"S-MN/2025/000201",fechaAdj:"",titulo:"Maniqui RCP básico lactante  Salud Pública",importeTotal:1540.98,tipo:"S"},
+  {adjudicatario:"X2255679T",razonSocial:"X2255679T",contrato:"S-MN/2025/000240",fechaAdj:"",titulo:"COMPRA MATERIAL FUNGIBLE FORMACION CONTINUA-PERIO AVANZADA",importeTotal:4352.22,tipo:"S"},
+  {adjudicatario:"Z0000611J",razonSocial:"Z0000611J",contrato:"S-MN/2025/000266",fechaAdj:"",titulo:"THORLABS MQ0338351- Laboratorio Óptica",importeTotal:1672.83,tipo:"S"},
+  {adjudicatario:"Z0000611J",razonSocial:"Z0000611J",contrato:"S-MN/2025/000281",fechaAdj:"",titulo:"TALENTO 9951T- MATERIAL FUNGIBLE LABORATORIO NO HOMOLOGADO",importeTotal:6010.66,tipo:"S"}
+];
+
+const contratos2025Q3 = [
+  {adjudicatario:"04243440D",razonSocial:"04243440D",contrato:"S-MN/2025/000385",fechaAdj:"",titulo:"PLACA ESCENARIO AULA MAGNA",importeTotal:381.15,tipo:"S"},
+  {adjudicatario:"06584902W",razonSocial:"06584902W",contrato:"V-MN/2025/000387",fechaAdj:"",titulo:"TRASLADO DE MOBILIARIO Y BIBLIOTECA ENTRE DISTINTAS DEPENDENCIAS FACULTAD",importeTotal:5808.0,tipo:"V"},
+  {adjudicatario:"A11598609",razonSocial:"A11598609",contrato:"V-MN/2025/000443",fechaAdj:"",titulo:"04.0T - SERVICIO DE TRADUCCION ESPECIALIZADA",importeTotal:6050.0,tipo:"V"},
+  {adjudicatario:"N0021599F",razonSocial:"N0021599F",contrato:"V-MN/2025/000441",fechaAdj:"",titulo:"Acceso Recurso Electrónico Trimegistos (KU LEUVEN)",importeTotal:1284.4,tipo:"V"},
+  {adjudicatario:"B90201872",razonSocial:"B90201872",contrato:"S-MN/2025/000444",fechaAdj:"",titulo:"ADQUISICION DE 2 FRONTOFOCOMETROS MANUALES",importeTotal:1367.3,tipo:"S"},
+  {adjudicatario:"GB838559282",razonSocial:"GB838559282",contrato:"S-MN/2025/000497",fechaAdj:"",titulo:"PDC 2022 30322 ADQUISICIÓN FOTORREACTOR",importeTotal:11759.99,tipo:"S"},
+  {adjudicatario:"GB838559282",razonSocial:"GB838559282",contrato:"S-MN/2025/000498",fechaAdj:"",titulo:"PDC 2022 30322 Controlador de temperatura, modulo led 440, viales…",importeTotal:5171.54,tipo:"S"},
+  {adjudicatario:"B85319002",razonSocial:"B85319002",contrato:"V-MN/2025/000368",fechaAdj:"",titulo:"Análisis transcriptómico en variedades locales de trigo TED2021 Pradillo",importeTotal:5968.0,tipo:"V"},
+  {adjudicatario:"B85319002",razonSocial:"B85319002",contrato:"V-MN/2025/000418",fechaAdj:"",titulo:"Análisis transcriptómico en variedades de trigo TED2021 M. Pradillo",importeTotal:7160.78,tipo:"V"},
+  {adjudicatario:"104916540",razonSocial:"104916540",contrato:"S-MN/2025/000511",fechaAdj:"",titulo:"Sensor multiespectral Plant-O-Meter",importeTotal:1208.79,tipo:"S"},
+  {adjudicatario:"21654625X",razonSocial:"21654625X",contrato:"V-MN/2025/000471",fechaAdj:"",titulo:"REALIZACIÓN ACTIVIDAD FORMATIVA PROYECTO I+D ALBERTO SÁNCHEZ ROJO",importeTotal:2093.3,tipo:"V"},
+  {adjudicatario:"47456224W",razonSocial:"47456224W",contrato:"V-MN/2025/000376",fechaAdj:"",titulo:"S.COMUNES. REPARACION DE 13 PERSIANAS Y SUSTITUCION DE OTRAS 4. FAC FARMACI",importeTotal:18148.79,tipo:"V"},
+  {adjudicatario:"51059090X",razonSocial:"51059090X",contrato:"V-MN/2025/000480",fechaAdj:"",titulo:"CONTRATO MENOR MUDANZA EN VARIOS DEPARTAMENTOS FACULTAD DE FARMACIA",importeTotal:10678.25,tipo:"V"},
+  {adjudicatario:"52768625R",razonSocial:"52768625R",contrato:"S-MN/2025/000453",fechaAdj:"",titulo:"CPPC21-30328 CM AQUISICIÓN CABESTRANTE",importeTotal:5786.5,tipo:"S"},
+  {adjudicatario:"75149874L",razonSocial:"75149874L",contrato:"S-MN/2025/000403",fechaAdj:"",titulo:"Adquisición de 100 cámaras de foto-trampeo y 6 cajas de seguridad",importeTotal:11986.87,tipo:"S"},
+  {adjudicatario:"A08786592",razonSocial:"A08786592",contrato:"S-MN/2025/000370",fechaAdj:"",titulo:"TED 21  - 30356 CONTROLADORA DEL SISTEMA DE VACIO",importeTotal:1724.25,tipo:"S"},
+  {adjudicatario:"A25027145",razonSocial:"A25027145",contrato:"S-MN/2025/000493",fechaAdj:"",titulo:"CÁMARA DE FOTOS, OBJETIVO Y FLASH (FC ADVANCED SURGICAL)",importeTotal:3623.65,tipo:"S"},
+  {adjudicatario:"A28141935",razonSocial:"A28141935",contrato:"V-MN/2025/000450",fechaAdj:"",titulo:"CONTRATO MENOR DAÑOS MATERIALES 2025",importeTotal:11326.0,tipo:"V"},
+  {adjudicatario:"A28141935",razonSocial:"A28141935",contrato:"V-MN/2025/000451",fechaAdj:"",titulo:"SEGURO DE RESPONSABILIDAD CIVIL Y PATRIMONIAL 2025",importeTotal:3310.0,tipo:"V"},
+  {adjudicatario:"A28517308",razonSocial:"A28517308",contrato:"S-MN/2025/000372",fechaAdj:"",titulo:"Suministro y colocación puerta corredera Pabellón de Gobierno",importeTotal:5104.69,tipo:"S"},
+  {adjudicatario:"A28857316",razonSocial:"A28857316",contrato:"S-MN/2025/000519",fechaAdj:"",titulo:"Suministro señalización modulo oeste Facultad de Informática",importeTotal:2159.37,tipo:"S"},
+  {adjudicatario:"A30080469",razonSocial:"A30080469",contrato:"V-MN/2025/000373",fechaAdj:"",titulo:"INFORME AUDITORIA proyecto PID2021-124419NB-I00 Aurelio Csaky",importeTotal:423.5,tipo:"V"},
+  {adjudicatario:"A30080469",razonSocial:"A30080469",contrato:"V-MN/2025/000430",fechaAdj:"",titulo:"INFORME AUDITORIA proyecto TED2021-129564B-I00",importeTotal:423.5,tipo:"V"},
+  {adjudicatario:"A78913993",razonSocial:"A78913993",contrato:"S-MN/2025/000415",fechaAdj:"",titulo:"MATERIAL LABORATORIO INVENTARIABLE",importeTotal:665.5,tipo:"S"},
+  {adjudicatario:"A79216651",razonSocial:"A79216651",contrato:"V-MN/2025/000360",fechaAdj:"",titulo:"BdD Qmemento",importeTotal:5114.01,tipo:"V"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000459",fechaAdj:"",titulo:"IMPRESIÓN ANUARIO CMU TERESA DE JESUS.",importeTotal:775.37,tipo:"S"},
+  {adjudicatario:"A80241789",razonSocial:"A80241789",contrato:"S-MN/2025/000280",fechaAdj:"",titulo:"Suministro termos eléctricos CMU Sta. Mª de Europa",importeTotal:1151.15,tipo:"S"},
+  {adjudicatario:"A80868201",razonSocial:"A80868201",contrato:"S-MN/2025/000474",fechaAdj:"",titulo:"Acceso a BBDD biblioteca Infoadex",importeTotal:48279.0,tipo:"S"},
+  {adjudicatario:"A80887201",razonSocial:"A80887201",contrato:"S-MN/2025/000357",fechaAdj:"",titulo:"QUIMICA. TERMO ELÉCTRICO AGUA CALIENTE",importeTotal:187.55,tipo:"S"},
+  {adjudicatario:"B10526457",razonSocial:"B10526457",contrato:"V-MN/2025/000460",fechaAdj:"",titulo:"SIMULADOR DE ENTRENAMIENTO DE COMPETENCIAS",importeTotal:15125.0,tipo:"V"},
+  {adjudicatario:"B15632714",razonSocial:"B15632714",contrato:"S-MN/2025/000362",fechaAdj:"",titulo:"Colector de datos GNSS demano Isurvey GEO9X- RyC M. Rodriguez",importeTotal:2711.61,tipo:"S"},
+  {adjudicatario:"B22539456",razonSocial:"B22539456",contrato:"V-MN/2025/000475",fechaAdj:"",titulo:"DIFUSIÓN DE EVENTOS",importeTotal:5959.25,tipo:"V"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2025/000390",fechaAdj:"",titulo:"Contrato menor Clevisa - Inventariable - Dpto. Óptica",importeTotal:1329.79,tipo:"S"},
+  {adjudicatario:"B41963448",razonSocial:"B41963448",contrato:"V-MN/2025/000440",fechaAdj:"",titulo:'Edición y estudio científico de "La prodigiosa isla de las Damas"',importeTotal:2000.0,tipo:"V"},
+  {adjudicatario:"B50162817",razonSocial:"B50162817",contrato:"S-MN/2025/000449",fechaAdj:"",titulo:"Equipo RX portatil",importeTotal:7623.0,tipo:"S"},
+  {adjudicatario:"B60834645",razonSocial:"B60834645",contrato:"S-MN/2025/000486",fechaAdj:"",titulo:"Servicio de acceso a BBDD MyNews Biblioteca 2025",importeTotal:9741.71,tipo:"S"},
+  {adjudicatario:"B61666038",razonSocial:"B61666038",contrato:"S-MN/2025/000432",fechaAdj:"",titulo:"3 MICROSCOPIOS-TP-ENDODONCIA 2º",importeTotal:14048.1,tipo:"S"},
+  {adjudicatario:"B63611503",razonSocial:"B63611503",contrato:"S-MN/2025/000424",fechaAdj:"",titulo:"29839 Servidor de Cálculo",importeTotal:3828.44,tipo:"S"},
+  {adjudicatario:"B63699631",razonSocial:"B63699631",contrato:"S-MN/2025/000491",fechaAdj:"",titulo:"31553 ADQUISICIÓN DE REACTIVOS PROMEGA. EXCLUSIVIDAD",importeTotal:5075.95,tipo:"S"},
+  {adjudicatario:"B70760301",razonSocial:"B70760301",contrato:"S-MN/2025/000380",fechaAdj:"",titulo:"30358 ADQUISICIÓN DE ELECTRODO CV PACKAGE PARA ELECTRASYN",importeTotal:892.98,tipo:"S"},
+  {adjudicatario:"B72695430",razonSocial:"B72695430",contrato:"S-MN/2025/000364",fechaAdj:"",titulo:"Accesorio Reflectancia Especular para el Espectrofotómetro Lambda 1050",importeTotal:7690.68,tipo:"S"},
+  {adjudicatario:"B75844381",razonSocial:"B75844381",contrato:"V-MN/2025/000395",fechaAdj:"",titulo:"Desarrollo de APP móvil accesible para Cátedra ONCE-Tiflotecnología",importeTotal:4961.0,tipo:"V"},
+  {adjudicatario:"B79486817",razonSocial:"B79486817",contrato:"V-MN/2025/000509",fechaAdj:"",titulo:"Edición libro (AFROFEM)",importeTotal:2980.0,tipo:"V"},
+  {adjudicatario:"B80125172",razonSocial:"B80125172",contrato:"V-MN/2025/000371",fechaAdj:"",titulo:"CM Servicio de traslado donantes e incineración",importeTotal:18029.0,tipo:"V"},
+  {adjudicatario:"B80248420",razonSocial:"B80248420",contrato:"S-MN/2025/000512",fechaAdj:"",titulo:"APARATO PROFILAXIS GBT Machine-F.C Cirugía Mucogingival",importeTotal:8983.6,tipo:"S"},
+  {adjudicatario:"B80364045",razonSocial:"B80364045",contrato:"S-MN/2025/000383",fechaAdj:"",titulo:"TED 30383 - DOS HORNOS DE ALTA TEMPERATURA",importeTotal:16649.6,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2025/000382",fechaAdj:"",titulo:"IMPLANTES Y PILARES CLINICA DE CIRUGIA",importeTotal:5329.06,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2025/000489",fechaAdj:"",titulo:"MATERIAL IMPLANTES- CLÍNICA DE CIRUGÍA",importeTotal:5512.27,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2025/000506",fechaAdj:"",titulo:"FUNGIBLE ODONTOLOGICO-TP-RESTAURADORA 3º",importeTotal:5365.29,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000406",fechaAdj:"",titulo:"Adquisición Lenovo Thinkpad P1 G7 para Magister Desarrollo de Videojuegos",importeTotal:5124.35,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000417",fechaAdj:"",titulo:"MATERIAL INFORMATICO INVENTARIABLE",importeTotal:1694.0,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000439",fechaAdj:"",titulo:"PLEC 30327 servidor de alto rendimiento Core Ultra 9 285K",importeTotal:6897.0,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000448",fechaAdj:"",titulo:"CM Ordenador entornos realidad virtual Invest Cohousing",importeTotal:1694.0,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000464",fechaAdj:"",titulo:"PLEC 30327 servidor de alto rendimiento Core Ultra 9",importeTotal:6897.0,tipo:"S"},
+  {adjudicatario:"B82229907",razonSocial:"B82229907",contrato:"S-MN/2025/000433",fechaAdj:"",titulo:"MATERIAL LABORATORIO INVENTARIABLE",importeTotal:895.4,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2025/000479",fechaAdj:"",titulo:"COMPRA PIZARRA",importeTotal:1035.71,tipo:"S"},
+  {adjudicatario:"B82808346",razonSocial:"B82808346",contrato:"S-MN/2025/000495",fechaAdj:"",titulo:"KIT-DE CIRUGIAS-CLINICA CIRUGIA",importeTotal:1198.41,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000384",fechaAdj:"",titulo:"Videoproyector laser y Botonera de control",importeTotal:4864.2,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000442",fechaAdj:"",titulo:"Cámara fotográfica y objetivo para digitalizacion SF2408",importeTotal:1496.5,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000477",fechaAdj:"",titulo:"PROYECTOR,  PANTALLA Y SOPORTE (TP CIRUGÍA SEGUNDO)",importeTotal:3181.09,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000514",fechaAdj:"",titulo:"Adquisición de 2 microfonos y pareja de altavoces - Diseño",importeTotal:1182.78,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000515",fechaAdj:"",titulo:"Adquisición de un amplificador para la megafonía Facultad Informática",importeTotal:625.57,tipo:"S"},
+  {adjudicatario:"B84534965",razonSocial:"B84534965",contrato:"V-MN/2025/000428",fechaAdj:"",titulo:"CALCULO ALCANCE 3 HUELLA CARBONO UCM",importeTotal:5989.5,tipo:"V"},
+  {adjudicatario:"B84552793",razonSocial:"B84552793",contrato:"S-MN/2025/000526",fechaAdj:"",titulo:"Adquisición de 500 becas de graduación (Fac. Filología)",importeTotal:2389.75,tipo:"S"},
+  {adjudicatario:"B84921634",razonSocial:"B84921634",contrato:"S-MN/2025/000356",fechaAdj:"",titulo:"TALENTO 0186T - ADQUISICIÓN CÁMARA OLYMPUS TG-7",importeTotal:490.0,tipo:"S"},
+  {adjudicatario:"B85235190",razonSocial:"B85235190",contrato:"S-MN/2025/000369",fechaAdj:"",titulo:"TED 21 - 30356 BOMBA DE VACIO EDWARDS",importeTotal:4149.45,tipo:"S"},
+  {adjudicatario:"B85547719",razonSocial:"B85547719",contrato:"V-MN/2025/000503",fechaAdj:"",titulo:"MONITORES DE LAS ACTIVIDADES DIRIGIDAS DE LA ZONA FITNESS",importeTotal:5203.0,tipo:"V"},
+  {adjudicatario:"B85635910",razonSocial:"B85635910",contrato:"V-MN/2025/000363",fechaAdj:"",titulo:"Suscripción digital ilimitada anual EL País",importeTotal:6552.0,tipo:"V"},
+  {adjudicatario:"B85746204",razonSocial:"B85746204",contrato:"S-MN/2025/000423",fechaAdj:"",titulo:"TED 30383 _ MARATANA -SISTEMA 10331 PROBOSTAT A",importeTotal:58657.76,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"S-MN/2025/000306",fechaAdj:"",titulo:"SUSCRIPCIÓN EN LÍNEA EBS CUP HSS COLLECTION",importeTotal:31139.68,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"V-MN/2025/000393",fechaAdj:"",titulo:"EBSCO (LIBROS EBA CUP 2025)",importeTotal:4566.53,tipo:"V"},
+  {adjudicatario:"B86074200",razonSocial:"B86074200",contrato:"S-MN/2025/000381",fechaAdj:"",titulo:"CARTELES EN CARTÓN PLUMA UIDAD IGUALDAD",importeTotal:1761.76,tipo:"S"},
+  {adjudicatario:"B86246691",razonSocial:"B86246691",contrato:"V-MN/2025/000468",fechaAdj:"",titulo:"Retirada residuos químicos septiembre y octubre",importeTotal:10132.96,tipo:"V"},
+  {adjudicatario:"B86401544",razonSocial:"B86401544",contrato:"S-MN/2025/000409",fechaAdj:"",titulo:"COMPRA RESINA CLINICA ORTODONCIA",importeTotal:1882.32,tipo:"S"},
+  {adjudicatario:"B86401544",razonSocial:"B86401544",contrato:"S-MN/2025/000414",fechaAdj:"",titulo:"Unidad limpieza centrífuga Graphy Tera y Esterilizador ultrasónico - CL ORT",importeTotal:732.05,tipo:"S"},
+  {adjudicatario:"B86423621",razonSocial:"B86423621",contrato:"S-MN/2025/000377",fechaAdj:"",titulo:"PLEC 30325 - Caja seca de una posición (2 guantes)",importeTotal:32174.87,tipo:"S"},
+  {adjudicatario:"B86509254",razonSocial:"B86509254",contrato:"S-MN/2025/000407",fechaAdj:"",titulo:"Acceso a BBDD biblioteca eldiario.es",importeTotal:8000.0,tipo:"S"},
+  {adjudicatario:"B86673068",razonSocial:"B86673068",contrato:"S-MN/2025/000399",fechaAdj:"",titulo:"ESTUDIO CATEDRA DE SALUD",importeTotal:16335.0,tipo:"S"},
+  {adjudicatario:"B86907128",razonSocial:"B86907128",contrato:"S-MN/2025/000435",fechaAdj:"",titulo:"T 12782 -Adquisición del FTIR Cary 630 con ATR de diamante",importeTotal:17658.16,tipo:"S"},
+  {adjudicatario:"B87068961",razonSocial:"B87068961",contrato:"V-MN/2025/000470",fechaAdj:"",titulo:"Retirada residuos biosanitarios septiembre y octubre",importeTotal:11124.71,tipo:"V"},
+  {adjudicatario:"B87547345",razonSocial:"B87547345",contrato:"V-MN/2025/000455",fechaAdj:"",titulo:"Plan Autoprotección Facultad CC. Documentación",importeTotal:2964.5,tipo:"V"},
+  {adjudicatario:"B87696217",razonSocial:"B87696217",contrato:"V-MN/2025/000501",fechaAdj:"",titulo:"SERVICIO AZAFATAS II JORNADAS CÁTEDRA ABASCOOL",importeTotal:781.66,tipo:"V"},
+  {adjudicatario:"B87795951",razonSocial:"B87795951",contrato:"V-MN/2025/000525",fechaAdj:"",titulo:"DISEÑO, IMPLEMENTACIÓN Y SEGUIMIENTO DE PUBLICIDAD EN REDES-MFP SOSTENIBILI",importeTotal:4295.5,tipo:"V"},
+  {adjudicatario:"B87795951",razonSocial:"B87795951",contrato:"V-MN/2025/000528",fechaAdj:"",titulo:"DISEÑO Y PUESTA EN MARCHA DE POSICIONAMIENTO WEB MEDIANTE PUBLICIDAD GOOGLE",importeTotal:4598.0,tipo:"V"},
+  {adjudicatario:"B88018098",razonSocial:"B88018098",contrato:"V-MN/2025/000457",fechaAdj:"",titulo:"Mantenimiento licencias OTH reservas CCMM",importeTotal:7156.82,tipo:"V"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2025/000405",fechaAdj:"",titulo:"Adquisición c/ instalación de 7 cámaras de seguridad acceso a Biblioteca",importeTotal:5051.66,tipo:"S"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"V-MN/2025/000421",fechaAdj:"",titulo:"MANTENIMIENTO SISTEMAS SEGURIDAD SALA RADIOACTIVA",importeTotal:205.7,tipo:"V"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"S-MN/2025/000458",fechaAdj:"",titulo:"Complementario cámaras",importeTotal:3850.52,tipo:"S"},
+  {adjudicatario:"B88588629",razonSocial:"B88588629",contrato:"V-MN/2025/000408",fechaAdj:"",titulo:"SERVICIO DE MÁRKETING DIGITAL Y DINAMIZACIÓN EN REDES SOCIALES Y PLATAFORMA",importeTotal:2900.0,tipo:"V"},
+  {adjudicatario:"B90159476",razonSocial:"B90159476",contrato:"S-MN/2025/000413",fechaAdj:"",titulo:"Carrito Electrificado_Clínica Periodoncia",importeTotal:296.45,tipo:"S"},
+  {adjudicatario:"B93115855",razonSocial:"B93115855",contrato:"S-MN/2025/000485",fechaAdj:"",titulo:"Dron Mavik 3M con cámara multiespectral RyC M. Berdugo",importeTotal:4147.28,tipo:"S"},
+  {adjudicatario:"Q4118001I",razonSocial:"Q4118001I",contrato:"V-MN/2025/000361",fechaAdj:"",titulo:"Corrección, configuracion y maquetación Libro Pensar a solas duele",importeTotal:300.0,tipo:"V"},
+  {adjudicatario:"W7281145H",razonSocial:"W7281145H",contrato:"S-MN/2025/000527",fechaAdj:"",titulo:"Material fungible de laboratorio- Dpto Medicina Legal, Psiquiatría y Patolo",importeTotal:907.5,tipo:"S"},
+  {adjudicatario:"GB376766987",razonSocial:"GB376766987",contrato:"V-MN/2025/000487",fechaAdj:"",titulo:'Publicación artículo en Revista cientifica "Advanced Materials"',importeTotal:5290.0,tipo:"V"},
+  {adjudicatario:"DE129442088",razonSocial:"DE129442088",contrato:"S-MN/2025/000388",fechaAdj:"",titulo:"Contrato menor Thorlabs - Fungible - Lab. Óptica",importeTotal:1455.32,tipo:"S"}
+];
+
+const contratos2025Q4 = [
+  {adjudicatario:"B80203078",razonSocial:"B80203078",contrato:"S-MN/2025/000715",fechaAdj:"",titulo:"SSGG suministro LIJADORA",importeTotal:1151.65,tipo:"S"},
+  {adjudicatario:"A84486018",razonSocial:"A84486018",contrato:"V-MN/2025/000700",fechaAdj:"",titulo:"Reparación Cocina",importeTotal:17491.53,tipo:"V"},
+  {adjudicatario:"53404166Y",razonSocial:"53404166Y",contrato:"S-MN/2025/000718",fechaAdj:"",titulo:"INST 310 - ADQUISICIÓN COMPRESOR",importeTotal:3772.56,tipo:"S"},
+  {adjudicatario:"E81101529",razonSocial:"E81101529",contrato:"S-MN/2025/000617",fechaAdj:"",titulo:"Suministro de una ingletadora para el Departamento de Diseño e Imagen",importeTotal:845.79,tipo:"S"},
+  {adjudicatario:"E81101529",razonSocial:"E81101529",contrato:"S-MN/2025/000666",fechaAdj:"",titulo:"Suministro de carro de aluminio para transporte interno referencia 2190",importeTotal:424.11,tipo:"S"},
+  {adjudicatario:"E81101529",razonSocial:"E81101529",contrato:"S-MN/2025/000703",fechaAdj:"",titulo:"Suministro de cabina de aspiración con luz led y microfiltros",importeTotal:724.79,tipo:"S"},
+  {adjudicatario:"A28346054",razonSocial:"A28346054",contrato:"V-MN/2025/000637",fechaAdj:"",titulo:"Ampliación eléctrica del cuarto de hornos",importeTotal:3697.24,tipo:"V"},
+  {adjudicatario:"B82205030",razonSocial:"B82205030",contrato:"S-MN/2025/000591",fechaAdj:"",titulo:"MAQUINA SOPLADORA",importeTotal:2570.96,tipo:"S"},
+  {adjudicatario:"B98421969",razonSocial:"B98421969",contrato:"S-MN/2025/000685",fechaAdj:"",titulo:"ENMARCADO 3 BECAS PARA SALA REUNIONES DE DECANATO",importeTotal:1299.3,tipo:"S"},
+  {adjudicatario:"B98421969",razonSocial:"B98421969",contrato:"S-MN/2025/000729",fechaAdj:"",titulo:"VINILO PLANTA 1ª CLÍNICA PODOLÓGICA",importeTotal:838.53,tipo:"S"},
+  {adjudicatario:"B76266808",razonSocial:"B76266808",contrato:"S-MN/2025/000697",fechaAdj:"",titulo:"Soporte técnico y asesoría sobre el manejo del Software Codimg Hospitales",importeTotal:3811.5,tipo:"S"},
+  {adjudicatario:"53083742H",razonSocial:"53083742H",contrato:"V-MN/2025/000717",fechaAdj:"",titulo:"INST 310 -desarrollo Web y de la intranet del Instituto de Geociencias-IGEO",importeTotal:11132.0,tipo:"V"},
+  {adjudicatario:"53-0196572",razonSocial:"53-0196572",contrato:"V-MN/2025/000529",fechaAdj:"",titulo:"SCINFIDER 2025",importeTotal:102843.3,tipo:"V"},
+  {adjudicatario:"A28983419",razonSocial:"A28983419",contrato:"S-MN/2025/000687",fechaAdj:"",titulo:"Microscopio para textiles y lampara UV - Veronica Abenza RyC",importeTotal:3014.96,tipo:"S"},
+  {adjudicatario:"B81027021",razonSocial:"B81027021",contrato:"V-MN/2025/000578",fechaAdj:"",titulo:"EDICIÓN DE MEMORIA ACADÉMICA 2025 DE LA ESCUELA DE GOBIERNO",importeTotal:3944.6,tipo:"V"},
+  {adjudicatario:"B81027021",razonSocial:"B81027021",contrato:"V-MN/2025/000615",fechaAdj:"",titulo:"DIGITALIZACIÓN TRABAJOS FIN DE MÁSTER PREMIADOS",importeTotal:1391.5,tipo:"V"},
+  {adjudicatario:"B87596276",razonSocial:"B87596276",contrato:"S-MN/2025/000611",fechaAdj:"",titulo:"ADQUISICIÓN DE TÓNER PARA EL PROGRAMA ALUMNI",importeTotal:389.33,tipo:"S"},
+  {adjudicatario:"A30080469",razonSocial:"A30080469",contrato:"V-MN/2025/000606",fechaAdj:"",titulo:"INFORME AUDITORIA proyecto PID2021-125842NB",importeTotal:423.5,tipo:"V"},
+  {adjudicatario:"B31567803",razonSocial:"B31567803",contrato:"S-MN/2025/000542",fechaAdj:"",titulo:"EQUIPO INFORMATICO DEPARTAMENTO PSICOBIOLOGIA",importeTotal:12277.37,tipo:"S"},
+  {adjudicatario:"04156242G",razonSocial:"04156242G",contrato:"S-MN/2025/000639",fechaAdj:"",titulo:"CAMISETAS EQUIPOS DEPORTIVOS 2025",importeTotal:923.15,tipo:"S"},
+  {adjudicatario:"04156242G",razonSocial:"04156242G",contrato:"S-MN/2025/000660",fechaAdj:"",titulo:"PRODUCTOS PROMOCIÓN UNIDAD DE IGUALDAD",importeTotal:4824.27,tipo:"S"},
+  {adjudicatario:"04156242G",razonSocial:"04156242G",contrato:"S-MN/2025/000692",fechaAdj:"",titulo:"MATERIAL JORNADAS PREINCUBADORA INNOVASALUD",importeTotal:1502.82,tipo:"S"},
+  {adjudicatario:"04156242G",razonSocial:"04156242G",contrato:"S-MN/2025/000731",fechaAdj:"",titulo:"290 CAMISETAS TÉCNICAS PARA CARRERA EN EL DÍA DEL PATRÓN",importeTotal:2737.02,tipo:"S"},
+  {adjudicatario:"B81520975",razonSocial:"B81520975",contrato:"S-MN/2025/000665",fechaAdj:"",titulo:"IMPLANTES - CLÍNICA DE IMPLANTOPRÓTESIS",importeTotal:3187.25,tipo:"S"},
+  {adjudicatario:"B01345909",razonSocial:"B01345909",contrato:"S-MN/2025/000530",fechaAdj:"",titulo:"MATERIAL IMPLANTES BTI- TP ODONT. REST. 3º",importeTotal:3567.28,tipo:"S"},
+  {adjudicatario:"B01345909",razonSocial:"B01345909",contrato:"S-MN/2025/000652",fechaAdj:"",titulo:"DISPOSITIVO DE AVANCE MANDIBULAR - TP TTM",importeTotal:304.92,tipo:"S"},
+  {adjudicatario:"B85630879",razonSocial:"B85630879",contrato:"V-MN/2025/000671",fechaAdj:"",titulo:"Edición y publicación del escritor Luis Vaz de Camoes",importeTotal:399.0,tipo:"V"},
+  {adjudicatario:"B86261096",razonSocial:"B86261096",contrato:"S-MN/2025/000567",fechaAdj:"",titulo:"ADQUISICION TONER UNIDAD IGUALDAD",importeTotal:2567.41,tipo:"S"},
+  {adjudicatario:"X2255679T",razonSocial:"X2255679T",contrato:"S-MN/2025/000546",fechaAdj:"",titulo:"MATERIAL PARA CIRUGÍAS - CLÍNICA CIRUGÍA",importeTotal:749.85,tipo:"S"},
+  {adjudicatario:"B82694183",razonSocial:"B82694183",contrato:"S-MN/2025/000714",fechaAdj:"",titulo:"Suministro de becas de la Facultad para su entrega en los actos de Graduaci",importeTotal:4870.25,tipo:"S"},
+  {adjudicatario:"B81829558",razonSocial:"B81829558",contrato:"S-MN/2025/000699",fechaAdj:"",titulo:"SUMINISTRO PLACAS DE TECHO",importeTotal:4530.24,tipo:"S"},
+  {adjudicatario:"48148141X",razonSocial:"48148141X",contrato:"V-MN/2025/000604",fechaAdj:"",titulo:"Impresión de carteles alemán",importeTotal:121.0,tipo:"V"},
+  {adjudicatario:"A08607913",razonSocial:"A08607913",contrato:"S-MN/2025/000668",fechaAdj:"",titulo:"Suministro de dos fuentes con pedal Edificio D",importeTotal:2355.87,tipo:"S"},
+  {adjudicatario:"A28206712",razonSocial:"A28206712",contrato:"S-MN/2025/000644",fechaAdj:"",titulo:"Adquisición Ecógrafo Xario 200",importeTotal:121.0,tipo:"S"},
+  {adjudicatario:"52982259B",razonSocial:"52982259B",contrato:"V-MN/2025/000724",fechaAdj:"",titulo:"Acuchillado y barnizado escenario Paraninfo",importeTotal:3997.08,tipo:"V"},
+  {adjudicatario:"50940476F",razonSocial:"50940476F",contrato:"V-MN/2025/000704",fechaAdj:"",titulo:"REALIZACIÓN DE RETRATO COMO DECANO FACULTAD DE EDUCACIÓN",importeTotal:7700.0,tipo:"V"},
+  {adjudicatario:"GB198923209",razonSocial:"GB198923209",contrato:"V-MN/2025/000654",fechaAdj:"",titulo:"ECCO ACTUALIZACION Y MANTENIMIENTO 25/26",importeTotal:4728.58,tipo:"V"},
+  {adjudicatario:"B82104688",razonSocial:"B82104688",contrato:"S-MN/2025/000722",fechaAdj:"",titulo:"8 colchonetas airex coronella Diploma Fisiot. Neurológica Niño y Adolescent",importeTotal:1080.0,tipo:"S"},
+  {adjudicatario:"B87232450",razonSocial:"B87232450",contrato:"V-MN/2025/000696",fechaAdj:"",titulo:"Revisión y certificación líneas de vida y puntos anclaje CMU Sta. Mª Europa",importeTotal:1028.5,tipo:"V"},
+  {adjudicatario:"B87232450",razonSocial:"B87232450",contrato:"V-MN/2025/000701",fechaAdj:"",titulo:"REVISIÓN LÍNEAS DE VIDA FACULTAD DE EDUCACION-CFP",importeTotal:2371.6,tipo:"V"},
+  {adjudicatario:"B28639896",razonSocial:"B28639896",contrato:"S-MN/2025/000585",fechaAdj:"",titulo:"ADQUISICIÓN MICRÓFONOS T.P. M. PSICOLOGÍA CLÍNICA, LEGAL Y FORENSE",importeTotal:2843.5,tipo:"S"},
+  {adjudicatario:"B88079033",razonSocial:"B88079033",contrato:"S-MN/2025/000658",fechaAdj:"",titulo:"Sustitución puerta cristal",importeTotal:7737.7,tipo:"S"},
+  {adjudicatario:"B88079033",razonSocial:"B88079033",contrato:"S-MN/2025/000695",fechaAdj:"",titulo:"Termo 80L Ferroli",importeTotal:317.99,tipo:"S"},
+  {adjudicatario:"B88079033",razonSocial:"B88079033",contrato:"V-MN/2025/000719",fechaAdj:"",titulo:"Zonas de agua del pab. V",importeTotal:5000.0,tipo:"V"},
+  {adjudicatario:"B88079033",razonSocial:"B88079033",contrato:"S-MN/2025/000725",fechaAdj:"",titulo:"Termo 50 litros",importeTotal:293.79,tipo:"S"},
+  {adjudicatario:"B12650719",razonSocial:"B12650719",contrato:"S-MN/2025/000622",fechaAdj:"",titulo:"AE 32194  - Tarjeta gráfica RTX 5090 32Gb",importeTotal:2707.21,tipo:"S"},
+  {adjudicatario:"51059090X",razonSocial:"51059090X",contrato:"V-MN/2025/000551",fechaAdj:"",titulo:"RETIRADA BANCADAS EN AULA 0.1",importeTotal:2843.5,tipo:"V"},
+  {adjudicatario:"51059090X",razonSocial:"51059090X",contrato:"V-MN/2025/000707",fechaAdj:"",titulo:"Retirada de muebles, enseres y artículos de espacios en planta sótano",importeTotal:3805.45,tipo:"V"},
+  {adjudicatario:"B88100029",razonSocial:"B88100029",contrato:"V-MN/2025/000582",fechaAdj:"",titulo:"MANTENIMIENTO Y COMPROBACIONES CENTRAL RECEPTORA DE ALARMAS",importeTotal:326.7,tipo:"V"},
+  {adjudicatario:"A78260429",razonSocial:"A78260429",contrato:"S-MN/2025/000669",fechaAdj:"",titulo:"Sumistro luminarias Facultad de Informática (26 paneles led y 1 downlight)",importeTotal:2586.13,tipo:"S"},
+  {adjudicatario:"A60874674",razonSocial:"A60874674",contrato:"S-MN/2025/000548",fechaAdj:"",titulo:"Kits Diversos - TP. 2º Cirugía",importeTotal:3455.4,tipo:"S"},
+  {adjudicatario:"B81979965",razonSocial:"B81979965",contrato:"S-MN/2025/000570",fechaAdj:"",titulo:"CONTRATO MENOR ADQUISICIÓN SOFWARE ABLETON LIVE 12 SUITE EDUCACIONAL",importeTotal:299.0,tipo:"S"},
+  {adjudicatario:"B78949799",razonSocial:"B78949799",contrato:"S-MN/2025/000712",fechaAdj:"",titulo:"Sustitución destructura de papel Sección de Asuntos Económicos",importeTotal:967.08,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"V-MN/2025/000579",fechaAdj:"",titulo:"CAMBRIDGE AT 26,27,28",importeTotal:118862.27,tipo:"V"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"V-MN/2025/000586",fechaAdj:"",titulo:"BBDD EBSCO 26-27",importeTotal:200101.87,tipo:"V"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"S-MN/2025/000599",fechaAdj:"",titulo:"Suscripción del acceso en línea a Eureka de Editorial Médica Panamericana",importeTotal:144147.72,tipo:"S"},
+  {adjudicatario:"B85765766",razonSocial:"B85765766",contrato:"S-MN/2025/000607",fechaAdj:"",titulo:"Suscripción del acceso en línea a Access Medicina (2026, 2027 y 2028)",importeTotal:71152.8,tipo:"S"},
+  {adjudicatario:"B85635910",razonSocial:"B85635910",contrato:"V-MN/2025/000713",fechaAdj:"",titulo:"El País digital",importeTotal:384.0,tipo:"V"},
+  {adjudicatario:"B28179711",razonSocial:"B28179711",contrato:"V-MN/2025/000706",fechaAdj:"",titulo:"PUBLICACIÓN LIBRO PROYECTO UCM LAURA RAYÓN RUMAYOR",importeTotal:4900.0,tipo:"V"},
+  {adjudicatario:"B33759960",razonSocial:"B33759960",contrato:"V-MN/2025/000616",fechaAdj:"",titulo:'Edición y publicación de obra "En carne viva"',importeTotal:1339.52,tipo:"V"},
+  {adjudicatario:"B88060074",razonSocial:"B88060074",contrato:"V-MN/2025/000650",fechaAdj:"",titulo:"SERVICIO DE PRODUCCION Y MONTAJE DE VIDEOS",importeTotal:5950.0,tipo:"V"},
+  {adjudicatario:"B50301217",razonSocial:"B50301217",contrato:"S-MN/2025/000677",fechaAdj:"",titulo:"MATERIAL DEPORTIVO CMU SANTA MARÍA DE EUROPA.",importeTotal:253.48,tipo:"S"},
+  {adjudicatario:"B50301217",razonSocial:"B50301217",contrato:"S-MN/2025/000711",fechaAdj:"",titulo:"SUMINISTRO MATERIAL DEPORTIVO CMU DIEGO DE COVARRUBIAS",importeTotal:217.51,tipo:"S"},
+  {adjudicatario:"B82557125",razonSocial:"B82557125",contrato:"S-MN/2025/000708",fechaAdj:"",titulo:"Suministro e instalación de estanterías de paletización para animalario",importeTotal:1994.29,tipo:"S"},
+  {adjudicatario:"B97332431",razonSocial:"B97332431",contrato:"S-MN/2025/000531",fechaAdj:"",titulo:"ADQUISICIÓN DE DOS ENCÉFALOS DEMONTABLES PARA LA U.D. PSICOBIOLOGÍA",importeTotal:464.88,tipo:"S"},
+  {adjudicatario:"G83195305",razonSocial:"G83195305",contrato:"V-MN/2025/000612",fechaAdj:"",titulo:"Practicas en Quirofano Hosp. Gregorio Marañon Dep. Cirugía",importeTotal:6388.8,tipo:"V"},
+  {adjudicatario:"B80840465",razonSocial:"B80840465",contrato:"S-MN/2025/000698",fechaAdj:"",titulo:"Suministro de bandera interior CMU Diego de Covarrubias",importeTotal:475.53,tipo:"S"},
+  {adjudicatario:"B80840465",razonSocial:"B80840465",contrato:"S-MN/2025/000721",fechaAdj:"",titulo:"Becas graduaciones Decanato",importeTotal:4446.75,tipo:"S"},
+  {adjudicatario:"B57330730",razonSocial:"B57330730",contrato:"S-MN/2025/000628",fechaAdj:"",titulo:"Adquisición de material para fotografia - Diseño",importeTotal:6047.63,tipo:"S"},
+  {adjudicatario:"B57330730",razonSocial:"B57330730",contrato:"S-MN/2025/000629",fechaAdj:"",titulo:"Suministro de 4 kit de flashes para Diseño e Imagen",importeTotal:3049.2,tipo:"S"},
+  {adjudicatario:"B57330730",razonSocial:"B57330730",contrato:"S-MN/2025/000667",fechaAdj:"",titulo:"Suministro de monitor BenQ y accesorios Diseño e Imagen",importeTotal:2124.09,tipo:"S"},
+  {adjudicatario:"B80589435",razonSocial:"B80589435",contrato:"S-MN/2025/000659",fechaAdj:"",titulo:"Suministro de 3 kits de focos LED - Diseño e Imagen",importeTotal:2037.01,tipo:"S"},
+  {adjudicatario:"B83430587",razonSocial:"B83430587",contrato:"S-MN/2025/000664",fechaAdj:"",titulo:"Suministro de cámara de fotos EOS RP+24-240mm Departamento Dibujo y Grabado",importeTotal:1564.35,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000580",fechaAdj:"",titulo:"Adquisición conmutador Laboratorios DFI",importeTotal:482.79,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000601",fechaAdj:"",titulo:"Adquisición tóner para Departamento SIC",importeTotal:3107.28,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000630",fechaAdj:"",titulo:"SUMINISTRO TONER IUCA OCT25",importeTotal:471.9,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000642",fechaAdj:"",titulo:"SUMINISTRO TONER HP Q2612A",importeTotal:99.22,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000649",fechaAdj:"",titulo:"Adquisición Apple Watch 11 para Cátedra ONCE- Tiflotecnología",importeTotal:538.45,tipo:"S"},
+  {adjudicatario:"B81911307",razonSocial:"B81911307",contrato:"S-MN/2025/000651",fechaAdj:"",titulo:"Adquisición tóner Departamento ISIA",importeTotal:842.16,tipo:"S"},
+  {adjudicatario:"B31791213",razonSocial:"B31791213",contrato:"S-MN/2025/000636",fechaAdj:"",titulo:"SG CARRO MOTORIZADO",importeTotal:399.0,tipo:"S"},
+  {adjudicatario:"A78875499",razonSocial:"A78875499",contrato:"S-MN/2025/000643",fechaAdj:"",titulo:"SSGG - 5 EMISORES TÉRMICOS",importeTotal:1494.35,tipo:"S"},
+  {adjudicatario:"B88552989",razonSocial:"B88552989",contrato:"V-MN/2025/000573",fechaAdj:"",titulo:'Edición del libro "La república de los pájaros"',importeTotal:2000.0,tipo:"V"},
+  {adjudicatario:"B88552989",razonSocial:"B88552989",contrato:"V-MN/2025/000640",fechaAdj:"",titulo:'Edición libro "Memoria e Identidad en el siglo XXI"',importeTotal:2540.0,tipo:"V"},
+  {adjudicatario:"043177990",razonSocial:"043177990",contrato:"V-MN/2025/000533",fechaAdj:"",titulo:"Suscripcion base de datos Harvard",importeTotal:41600.0,tipo:"V"},
+  {adjudicatario:"01926870E",razonSocial:"01926870E",contrato:"V-MN/2025/000627",fechaAdj:"",titulo:"Roll up y cartelería semana de la ciencia",importeTotal:53.0,tipo:"V"},
+  {adjudicatario:"01926870E",razonSocial:"01926870E",contrato:"V-MN/2025/000635",fechaAdj:"",titulo:"Contrato servicio de reprografia (Proyecto Memoria Democrática)",importeTotal:182.71,tipo:"V"},
+  {adjudicatario:"B66589961",razonSocial:"B66589961",contrato:"S-MN/2025/000543",fechaAdj:"",titulo:"ADQUISICIÓN DE INSTRUMENTOS MUSICALES",importeTotal:597.0,tipo:"S"},
+  {adjudicatario:"B66589961",razonSocial:"B66589961",contrato:"S-MN/2025/000673",fechaAdj:"",titulo:"MATERIAL PARA LA UNIDAD DE MÚSICA FACULTAD DE EDUCACIÓN-CFP",importeTotal:79.9,tipo:"S"},
+  {adjudicatario:"B01403443",razonSocial:"B01403443",contrato:"S-MN/2025/000653",fechaAdj:"",titulo:"FERULA DE AVANCE MANDIBULAR - TP TTM",importeTotal:2200.0,tipo:"S"},
+  {adjudicatario:"B85315562",razonSocial:"B85315562",contrato:"S-MN/2025/000605",fechaAdj:"",titulo:"1 camara cientifica TIS-DFK y dos objetivos FJUN-HF25XA-5M",importeTotal:1240.73,tipo:"S"},
+  {adjudicatario:"B16565749",razonSocial:"B16565749",contrato:"V-MN/2025/000633",fechaAdj:"",titulo:"BTCA SUSCRIPCION DIGITALIA",importeTotal:2522.52,tipo:"V"},
+  {adjudicatario:"112240940",razonSocial:"112240940",contrato:"V-MN/2025/000702",fechaAdj:"",titulo:"Suscripción Plataform GDCVault (biblioteca electrónica área videojuegos)",importeTotal:2228.38,tipo:"V"},
+  {adjudicatario:"B82562919",razonSocial:"B82562919",contrato:"S-MN/2025/000655",fechaAdj:"",titulo:"AIRE ACONDICIONADO DESPACHO 226.1 SD DERECHO CONSTITUCIONAL",importeTotal:1687.95,tipo:"S"},
+  {adjudicatario:"B66350281",razonSocial:"B66350281",contrato:"V-MN/2025/000670",fechaAdj:"",titulo:"Reparación equipo: Shimadzu europa gmbh (cromat.) - Espectrometría de Masas",importeTotal:5859.91,tipo:"V"},
+  {adjudicatario:"A28346245",razonSocial:"A28346245",contrato:"S-MN/2025/000686",fechaAdj:"",titulo:"Dos desbrozadoras STIHL FSA I35. Auto Cut C26-2.  Sin batería ni cargador",importeTotal:917.18,tipo:"S"},
+  {adjudicatario:"A78540713",razonSocial:"A78540713",contrato:"S-MN/2025/000537",fechaAdj:"",titulo:"CONTRATO MENOR ADQUISICIÓN DE MEDALLAS FAC. ESTUDIOS ESTADÍSTICOS",importeTotal:10061.15,tipo:"S"},
+  {adjudicatario:"A78540713",razonSocial:"A78540713",contrato:"S-MN/2025/000680",fechaAdj:"",titulo:"Suministro de 4 medallas conmemorativas de la Facultad de Informática",importeTotal:3315.4,tipo:"S"},
+  {adjudicatario:"ATU45940200",razonSocial:"ATU45940200",contrato:"V-MN/2025/000532",fechaAdj:"",titulo:"Exposición virtual cultura escenográfica- proyecto Concepción Lopezosa",importeTotal:24200.0,tipo:"V"},
+  {adjudicatario:"NL001539243B01",razonSocial:"NL001539243B01",contrato:"V-MN/2025/000556",fechaAdj:"",titulo:"Acceso al recurso electrónico de Brill",importeTotal:2658.05,tipo:"V"},
+  {adjudicatario:"A58417346",razonSocial:"A58417346",contrato:"V-MN/2025/000632",fechaAdj:"",titulo:"BTCA SUSCRIPCION LEGALTECA",importeTotal:5912.72,tipo:"V"},
+  {adjudicatario:"06584902W",razonSocial:"06584902W",contrato:"V-MN/2025/000576",fechaAdj:"",titulo:"REUBICACION DE MOBILIARIO Y LIBROS ENTRE DESPACHOS",importeTotal:5808.0,tipo:"V"},
+  {adjudicatario:"52877569V",razonSocial:"52877569V",contrato:"S-MN/2025/000626",fechaAdj:"",titulo:"Adquisición de Plotter Epson - Dibujo",importeTotal:6043.95,tipo:"S"},
+  {adjudicatario:"B88022793",razonSocial:"B88022793",contrato:"S-MN/2025/000681",fechaAdj:"",titulo:"ADQUISICIÓN ANDAMIO",importeTotal:1063.31,tipo:"S"},
+  {adjudicatario:"B93069425",razonSocial:"B93069425",contrato:"S-MN/2025/000647",fechaAdj:"",titulo:"IMPLANTES Y PILARES - CLÍNICA IMPLANTOPRÓTESIS AVANZADA",importeTotal:5452.02,tipo:"S"},
+  {adjudicatario:"A28389484",razonSocial:"A28389484",contrato:"S-MN/2025/000691",fechaAdj:"",titulo:"Marcapasos con cables 85cm",importeTotal:2095.5,tipo:"S"},
+  {adjudicatario:"07245728S",razonSocial:"07245728S",contrato:"V-MN/2025/000645",fechaAdj:"",titulo:"Encuadernación artesanal de material bibliográfico",importeTotal:554.53,tipo:"V"},
+  {adjudicatario:"B88222179",razonSocial:"B88222179",contrato:"S-MN/2025/000672",fechaAdj:"",titulo:"Suministro paneles acústicos Facultad de Informática",importeTotal:2840.33,tipo:"S"},
+  {adjudicatario:"B82782434",razonSocial:"B82782434",contrato:"V-MN/2025/000564",fechaAdj:"",titulo:"COORDINACIÓN Y REVISIÓN PREVIA A PUBLICACIÓN",importeTotal:4997.3,tipo:"V"},
+  {adjudicatario:"B75892836",razonSocial:"B75892836",contrato:"S-MN/2025/000541",fechaAdj:"",titulo:"Creacion de identidad corporativa para proyecto MADS",importeTotal:5929.0,tipo:"S"},
+  {adjudicatario:"DE143468840",razonSocial:"DE143468840",contrato:"V-MN/2025/000488",fechaAdj:"",titulo:"BIB-SUSCRIP. REVISTA EUROPEAN COMPANY CASE LAW",importeTotal:269.0,tipo:"V"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2025/000462",fechaAdj:"",titulo:"Plastificadora. Bilbioteca",importeTotal:215.26,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2025/000554",fechaAdj:"",titulo:"Adquisición de vitrina para anuncios en antesala del Salón de Grados",importeTotal:267.6,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"S-MN/2025/000560",fechaAdj:"",titulo:"Walkies Talkies Motorola T82",importeTotal:713.84,tipo:"S"},
+  {adjudicatario:"B82560947",razonSocial:"B82560947",contrato:"V-MN/2025/000662",fechaAdj:"",titulo:"adquisión de pizarra volteable",importeTotal:869.24,tipo:"V"},
+  {adjudicatario:"B82024688",razonSocial:"B82024688",contrato:"S-MN/2025/000679",fechaAdj:"",titulo:"Grúa carro doble tijera",importeTotal:5771.7,tipo:"S"},
+  {adjudicatario:"B82024688",razonSocial:"B82024688",contrato:"V-MN/2025/000710",fechaAdj:"",titulo:"Reparación grúas hidráulicas",importeTotal:4065.5,tipo:"V"},
+  {adjudicatario:"B82024688",razonSocial:"B82024688",contrato:"V-MN/2025/000723",fechaAdj:"",titulo:"Reparación puertas y paredes",importeTotal:4779.5,tipo:"V"},
+  {adjudicatario:"CHE112675033",razonSocial:"CHE112675033",contrato:"V-MN/2025/000536",fechaAdj:"",titulo:"Publicación libro Las Teorías textuales",importeTotal:1040.0,tipo:"V"},
+  {adjudicatario:"B53241998",razonSocial:"B53241998",contrato:"S-MN/2025/000597",fechaAdj:"",titulo:"MESAS DE CULTIVO PARA EL JARDIN BOTANICO",importeTotal:1852.43,tipo:"S"},
+  {adjudicatario:"B84151463",razonSocial:"B84151463",contrato:"S-MN/2025/000623",fechaAdj:"",titulo:"Suministro de dos racks de comunicaciones",importeTotal:5845.03,tipo:"S"},
+  {adjudicatario:"B84242825",razonSocial:"B84242825",contrato:"V-MN/2025/000603",fechaAdj:"",titulo:"CATERING JORNADAS CÁTEDRA EXTRAORDINARIA ABASCOOL",importeTotal:7526.75,tipo:"V"},
+  {adjudicatario:"B78124815",razonSocial:"B78124815",contrato:"S-MN/2025/000675",fechaAdj:"",titulo:"Instalación sistema Zettler y retenedores puertas RF",importeTotal:16913.54,tipo:"S"},
+  {adjudicatario:"B28877322",razonSocial:"B28877322",contrato:"V-MN/2025/000688",fechaAdj:"",titulo:"Mudanza Archivo",importeTotal:6611.31,tipo:"V"},
+  {adjudicatario:"51716163L",razonSocial:"51716163L",contrato:"S-MN/2025/000646",fechaAdj:"",titulo:"252APS1409 CONTRATO MENOR ADQUISICION TERMOMETRO HIGOMETRO DE SUELO",importeTotal:517.88,tipo:"S"},
+  {adjudicatario:"A80919160",razonSocial:"A80919160",contrato:"S-MN/2025/000709",fechaAdj:"",titulo:"CONTRATO MENOR ADQUISICIÓN 2 EQUIPOS DE AIRE ACONDICIONADO PORTATIL",importeTotal:840.95,tipo:"S"},
+  {adjudicatario:"A58532458",razonSocial:"A58532458",contrato:"S-MN/2025/000631",fechaAdj:"",titulo:"Suministro de una insoladora para talleres de Grabado",importeTotal:9813.1,tipo:"S"},
+  {adjudicatario:"B85500791",razonSocial:"B85500791",contrato:"V-MN/2025/000728",fechaAdj:"",titulo:"DESALOJO DE MOBILIARIO Y ENSERES EN DOS DESPACHOS",importeTotal:5687.0,tipo:"V"},
+  {adjudicatario:"08928767Y",razonSocial:"08928767Y",contrato:"S-MN/2025/000661",fechaAdj:"",titulo:"Suministro de esmeriladora doble industrial 750w para taller de forja",importeTotal:712.51,tipo:"S"},
+  {adjudicatario:"B24795346",razonSocial:"B24795346",contrato:"S-MN/2025/000657",fechaAdj:"",titulo:"ADQUISICION DE 15 BANCOS CITIZEN ECO PARA EL JARDIN BOTANICO",importeTotal:6897.0,tipo:"S"},
+  {adjudicatario:"B84629666",razonSocial:"B84629666",contrato:"V-MN/2025/000600",fechaAdj:"",titulo:"GESTIÓN DE CALIDAD CAIS - ICTS UCM",importeTotal:16862.56,tipo:"V"},
+  {adjudicatario:"G91917922",razonSocial:"G91917922",contrato:"V-MN/2025/000500",fechaAdj:"",titulo:"Servicios de consultoría para proyecto",importeTotal:7659.3,tipo:"V"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000716",fechaAdj:"",titulo:"REVISTA EL VIGIA 2024-2025. Sta María de Europa",importeTotal:520.0,tipo:"S"},
+  {adjudicatario:"A79515672",razonSocial:"A79515672",contrato:"S-MN/2025/000730",fechaAdj:"",titulo:"POSTALES NAVIDEÑAS. CMU CISNEROS.",importeTotal:544.5,tipo:"S"},
+  {adjudicatario:"DE209719094",razonSocial:"DE209719094",contrato:"S-MN/2025/000538",fechaAdj:"",titulo:"Adquisción Colección Synthesis Collection of Technology año copyright 2025",importeTotal:1073.47,tipo:"S"},
+  {adjudicatario:"DE209719094",razonSocial:"DE209719094",contrato:"V-MN/2025/000593",fechaAdj:"",titulo:"Suscripción anual base de datos springer Biblioteca Geologicas",importeTotal:5294.98,tipo:"V"},
+  {adjudicatario:"DE209719094",razonSocial:"DE209719094",contrato:"V-MN/2025/000634",fechaAdj:"",titulo:"30399 Publicación artículo Revista Ed. SPRINGER NATURE",importeTotal:5345.0,tipo:"V"},
+  {adjudicatario:"B62475702",razonSocial:"B62475702",contrato:"S-MN/2025/000614",fechaAdj:"",titulo:"Suministro de una galletera para los talleres de Escultura",importeTotal:6028.7,tipo:"S"},
+  {adjudicatario:"B85262467",razonSocial:"B85262467",contrato:"S-MN/2025/000683",fechaAdj:"",titulo:"SUSTITUCIÓN DE LUMINARIAS EN ESPACIOS DEL CENTRO",importeTotal:4393.46,tipo:"S"},
+  {adjudicatario:"B78398799",razonSocial:"B78398799",contrato:"S-MN/2025/000676",fechaAdj:"",titulo:"MATERIAL DEPORTIVO CMU ANTONIO DE NEBRIJA.",importeTotal:336.72,tipo:"S"},
+  {adjudicatario:"B76365584",razonSocial:"B76365584",contrato:"S-MN/2025/000656",fechaAdj:"",titulo:"Suministro de potenciostato/galvanostato portátil",importeTotal:6006.44,tipo:"S"},
+  {adjudicatario:"B63091888",razonSocial:"B63091888",contrato:"S-MN/2025/000545",fechaAdj:"",titulo:"3752T -ADQUISICIÓN EQUIPO TECAN SPARK",importeTotal:47924.99,tipo:"S"},
+  {adjudicatario:"B87490892",razonSocial:"B87490892",contrato:"S-MN/2025/000510",fechaAdj:"",titulo:"SSGG - ARCOS SEG.SALA LECTURA",importeTotal:11495.0,tipo:"S"},
+  {adjudicatario:"A78021359",razonSocial:"A78021359",contrato:"V-MN/2025/000689",fechaAdj:"",titulo:"Adquisición depósito vertical - RMN",importeTotal:2389.75,tipo:"V"},
+  {adjudicatario:"EL146995032",razonSocial:"EL146995032",contrato:"V-MN/2025/000624",fechaAdj:"",titulo:"Edición y publicación de Un Rinascimento da Favola",importeTotal:1560.0,tipo:"V"},
+  {adjudicatario:"B80510761",razonSocial:"B80510761",contrato:"V-MN/2025/000568",fechaAdj:"",titulo:"SERVICIO AUTOCAR DESPLAZAMIENTO ESTUDIANTES SEMANA DE LA CIENCIA F. EDUACIÓ",importeTotal:456.5,tipo:"V"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"S-MN/2025/000583",fechaAdj:"",titulo:"Sistema de videoproyección para Aula Magna",importeTotal:4029.3,tipo:"S"},
+  {adjudicatario:"B83420935",razonSocial:"B83420935",contrato:"V-MN/2025/000674",fechaAdj:"",titulo:"Adaptación y reorganización sistema audio Aulas 8,13,14,15 y 16 FDI",importeTotal:5311.9,tipo:"V"},
+  {adjudicatario:"B10953958",razonSocial:"B10953958",contrato:"S-MN/2025/000584",fechaAdj:"",titulo:"CONTRATO MENOR 30 LICENCIAS STATA PARA ESTUDIANTE POR 6 MESES",importeTotal:1633.5,tipo:"S"},
+  {adjudicatario:"B80275035",razonSocial:"B80275035",contrato:"S-MN/2025/000566",fechaAdj:"",titulo:"DOS FOCOS INUNDABLES. CMU ANTONIO DE NEBRIJA.",importeTotal:289.01,tipo:"S"},
+  {adjudicatario:"43159818L",razonSocial:"43159818L",contrato:"V-MN/2025/000663",fechaAdj:"",titulo:"Creación web media Wiki (Proyecto UCM)",importeTotal:2541.0,tipo:"V"},
+  {adjudicatario:"B81384885",razonSocial:"B81384885",contrato:"S-MN/2025/000720",fechaAdj:"",titulo:"ADQUISICIÓN VITRINA TIPO CAMPANA",importeTotal:744.15,tipo:"S"},
+  {adjudicatario:"DE114226526",razonSocial:"DE114226526",contrato:"V-MN/2025/000565",fechaAdj:"",titulo:"Acceso al recurso electrónico Klapp-Online",importeTotal:1214.72,tipo:"V"},
+  {adjudicatario:"11866845H",razonSocial:"11866845H",contrato:"V-MN/2025/000694",fechaAdj:"",titulo:"Diseño y mantenimiento página web doctorado Facultad CCEE",importeTotal:5808.0,tipo:"V"}
+];
+
+// ─── ESTADO ─────────────────────────────────────────────────────────────────
+const PAGE_SIZE = 25;
+let state = {
+  year: '2026', q: 'Q1',
+  tipo: 'all', search: '',
+  sortCol: 'razonSocial', sortDir: 1,
+  page: 1
+};
+
+function getDataset() {
+  if (state.year === '2026') {
+    return state.q === 'Q3' ? contratos2026Q3 : state.q === 'Q2' ? contratos2026Q2 : contratos2026Q1;
+  }
+  if (state.q === 'Q1') return contratos2025Q1;
+  if (state.q === 'Q2') return contratos2025Q2;
+  if (state.q === 'Q3') return contratos2025Q3;
+  return contratos2025Q4;
+}
+
+function filtered() {
+  let d = getDataset();
+  if (state.tipo !== 'all') d = d.filter(c => c.tipo === state.tipo);
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    d = d.filter(c =>
+      c.razonSocial.toLowerCase().includes(q) ||
+      c.adjudicatario.toLowerCase().includes(q) ||
+      c.titulo.toLowerCase().includes(q) ||
+      c.contrato.toLowerCase().includes(q)
+    );
+  }
+  return d.sort((a,b) => {
+    let va = a[state.sortCol], vb = b[state.sortCol];
+    if (state.sortCol === 'importeTotal') return (va-vb)*state.sortDir;
+    return String(va).localeCompare(String(vb), 'es')*state.sortDir;
+  });
+}
+
+function fmt(n) {
+  return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
+}
+
+function render() {
+  const all = getDataset();
+  const filt = filtered();
+  const total = filt.reduce((s,c)=>s+c.importeTotal,0);
+  const nV = all.filter(c=>c.tipo==='V').length;
+  const nS = all.filter(c=>c.tipo==='S').length;
+  const nO = all.filter(c=>c.tipo==='O').length;
+  const iV = all.filter(c=>c.tipo==='V').reduce((s,c)=>s+c.importeTotal,0);
+  const iS = all.filter(c=>c.tipo==='S').reduce((s,c)=>s+c.importeTotal,0);
+  const iO = all.filter(c=>c.tipo==='O').reduce((s,c)=>s+c.importeTotal,0);
+
+  // KPIs
+  document.getElementById('kpiTotal').textContent = all.length;
+  document.getElementById('kpiImporte').textContent = fmt(all.reduce((s,c)=>s+c.importeTotal,0));
+  document.getElementById('kpiV').textContent = nV;
+  document.getElementById('kpiVImp').textContent = fmt(iV);
+  document.getElementById('kpiS').textContent = nS;
+  document.getElementById('kpiSImp').textContent = fmt(iS);
+  document.getElementById('kpiO').textContent = nO;
+  document.getElementById('kpiOImp').textContent = fmt(iO);
+
+  // Pills
+  document.getElementById('pillAllN').textContent = all.length;
+  document.getElementById('pillVN').textContent = nV;
+  document.getElementById('pillSN').textContent = nS;
+  document.getElementById('pillON').textContent = nO;
+
+  // Section title
+  const qLabels = {Q1:'1.er Trimestre',Q2:'2.º Trimestre',Q3:'3.er Trimestre',Q4:'4.º Trimestre'};
+  document.getElementById('secTitle').textContent = state.year==='2026'
+    ? `${qLabels[state.q]} 2026`
+    : `${qLabels[state.q]} 2025`;
+  document.getElementById('secMeta').textContent = `${filt.length} registros · ${fmt(total)}`;
+
+  // Quarter label
+  if (state.year === '2026') {
+    document.getElementById('quarterGroup').querySelector('label').textContent = 'Trimestre 2026';
+  } else {
+    document.getElementById('quarterGroup25').querySelector('label').textContent = 'Trimestre 2025';
+  }
+
+  // Table
+  const start = (state.page-1)*PAGE_SIZE;
+  const pageData = filt.slice(start, start+PAGE_SIZE);
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = pageData.map(c => `
+    <tr>
+      <td class="tc-exp">${c.contrato}</td>
+      <td><div style="font-weight:600;font-size:13px">${c.razonSocial||c.adjudicatario}</div><div style="font-size:11px;color:#6b7280">${c.adjudicatario}</div></td>
+      <td><span class="badge-tipo badge-${c.tipo}">${c.tipo==='V'?'Servicios':c.tipo==='S'?'Suministros':'Obras'}</span></td>
+      <td class="tc-obj">${c.titulo}</td>
+      <td style="white-space:nowrap;font-size:12px">${c.fechaAdj||'—'}</td>
+      <td><span class="badge-imp">${fmt(c.importeTotal)}</span></td>
+    </tr>`).join('');
+
+  // Pager
+  const totalPages = Math.ceil(filt.length/PAGE_SIZE);
+  document.getElementById('pagerInfo').textContent =
+    `${start+1}–${Math.min(start+PAGE_SIZE,filt.length)} de ${filt.length}`;
+  const btns = document.getElementById('pagerBtns');
+  let html = `<button class="pb" onclick="goPage(${state.page-1})" ${state.page===1?'disabled':''}>‹</button>`;
+  for (let i=1;i<=totalPages;i++) {
+    if (totalPages<=7 || i===1 || i===totalPages || Math.abs(i-state.page)<=1) {
+      html += `<button class="pb${i===state.page?' act':''}" onclick="goPage(${i})">${i}</button>`;
+    } else if (Math.abs(i-state.page)===2) {
+      html += `<button class="pb" disabled>…</button>`;
+    }
+  }
+  html += `<button class="pb" onclick="goPage(${state.page+1})" ${state.page===totalPages?'disabled':''}>›</button>`;
+  btns.innerHTML = html;
+}
+
+function goPage(p) {
+  const filt = filtered();
+  const max = Math.ceil(filt.length/PAGE_SIZE)||1;
+  state.page = Math.max(1,Math.min(p,max));
+  render();
+}
+
+// ─── EVENTOS ────────────────────────────────────────────────────────────────
+document.getElementById('yearTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-year]');
+  if (!btn) return;
+  state.year = btn.dataset.year;
+  state.q = 'Q1';
+  state.tipo = 'all';
+  state.page = 1;
+  state.search = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+
+  document.querySelectorAll('#yearTabs .tab').forEach(t=>t.classList.toggle('active', t.dataset.year===state.year));
+  document.getElementById('quarterGroup').style.display = state.year==='2026'?'':'none';
+  document.getElementById('quarterGroup25').style.display = state.year==='2025'?'':'none';
+  document.querySelectorAll('#quarterTabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.q==='Q1'));
+  document.querySelectorAll('#tipoPills .tipo-pill').forEach(t=>t.classList.toggle('active',t.dataset.tipo==='all'));
+  render();
+});
+
+document.getElementById('quarterTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-q]');
+  if (!btn || btn.disabled) return;
+  state.q = btn.dataset.q; state.page=1;
+  document.querySelectorAll('#quarterTabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.q===state.q));
+  render();
+});
+
+document.getElementById('quarterTabs25').addEventListener('click', e => {
+  const btn = e.target.closest('[data-q25]');
+  if (!btn) return;
+  state.q = btn.dataset.q25; state.page=1;
+  document.querySelectorAll('#quarterTabs25 .tab').forEach(t=>t.classList.toggle('active',t.dataset.q25===state.q));
+  render();
+});
+
+document.getElementById('tipoPills').addEventListener('click', e => {
+  const btn = e.target.closest('[data-tipo]');
+  if (!btn) return;
+  state.tipo = btn.dataset.tipo; state.page=1;
+  document.querySelectorAll('.tipo-pill').forEach(t=>t.classList.toggle('active',t.dataset.tipo===state.tipo));
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.search = e.target.value; state.page=1;
+  document.getElementById('searchClear').style.display = state.search?'':'none';
+  render();
+});
+
+document.getElementById('searchClear').addEventListener('click', () => {
+  state.search=''; state.page=1;
+  document.getElementById('searchInput').value='';
+  document.getElementById('searchClear').style.display='none';
+  render();
+});
+
+document.querySelectorAll('thead th[data-col]').forEach(th => {
+  th.addEventListener('click', () => {
+    if (state.sortCol===th.dataset.col) state.sortDir*=-1;
+    else { state.sortCol=th.dataset.col; state.sortDir=1; }
+    state.page=1;
+    render();
+  });
+});
+
+document.getElementById('exportCSV').addEventListener('click', () => {
+  const d = filtered();
+  const rows = [['Expediente','Adjudicatario','Razón Social','Tipo','Objeto','Fecha','Importe']];
+  d.forEach(c=>rows.push([c.contrato,c.adjudicatario,c.razonSocial,c.tipo,c.titulo,c.fechaAdj,c.importeTotal]));
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download = `contratos_ucm_${state.year}_${state.q}.csv`;
+  a.click();
+});
+
+// Init
+render();
+
+</script>
+</body>
+</html>
